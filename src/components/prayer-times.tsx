@@ -3,14 +3,27 @@
 import type React from "react";
 
 import { useState, useEffect } from "react";
-import { ChevronDown, Sun, Sunset, Eclipse, Sunrise, Moon } from "lucide-react";
+import { Sun, Sunset, Eclipse, Sunrise, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+// import {
+//   DropdownMenu,
+//   DropdownMenuContent,
+//   DropdownMenuItem,
+//   DropdownMenuLabel,
+//   DropdownMenuSeparator,
+//   DropdownMenuTrigger,
+// } from "@/components/ui/dropdown-menu";
+
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+} from "@/components/ui/select";
+
 import { Card } from "@/components/ui/card";
 
 import type { ApiResponse } from "@/lib/types";
@@ -36,7 +49,68 @@ const cities: CityData[] = [
   { name: "Tindouf", apiCity: "Tindouf", country: "Algeria" },
   { name: "Oran", apiCity: "Oran", country: "Algeria" },
   { name: "Ouargla", apiCity: "Ouargla", country: "Algeria" },
+
   { name: "Adrar", apiCity: "Adrar", country: "Algeria" },
+  { name: "Aïn Defla", apiCity: "Ain Defla", country: "Algeria" },
+  { name: "Aïn Témouchent", apiCity: "Ain Temouchent", country: "Algeria" },
+  { name: "Batna", apiCity: "Batna", country: "Algeria" },
+
+  { name: "Béchar", apiCity: "Bechar", country: "Algeria" },
+  { name: "Béjaïa", apiCity: "Bejaia", country: "Algeria" },
+  { name: "Béni Abbès", apiCity: "Beni Abbes", country: "Algeria" },
+  { name: "Biskra", apiCity: "Biskra", country: "Algeria" },
+  { name: "Blida", apiCity: "Blida", country: "Algeria" },
+
+  {
+    name: "Bordj Badji Mokhtar",
+    apiCity: "Bordj Badji Mokhtar",
+    country: "Algeria",
+  },
+  {
+    name: "Bordj Bou Arréridj",
+    apiCity: "Bordj Bou Arreridj",
+    country: "Algeria",
+  },
+  { name: "Bouira", apiCity: "Bouira", country: "Algeria" },
+  { name: "Boumerdès", apiCity: "Boumerdes", country: "Algeria" },
+  { name: "Chlef", apiCity: "Chlef", country: "Algeria" },
+  { name: "Djelfa", apiCity: "Djelfa", country: "Algeria" },
+  { name: "Djanet", apiCity: "Djanet", country: "Algeria" },
+  { name: "El Bayadh", apiCity: "El Bayadh", country: "Algeria" },
+  { name: "El Meghaier", apiCity: "El Meghaier", country: "Algeria" },
+  { name: "El Menia", apiCity: "El Menia", country: "Algeria" },
+  { name: "El Oued", apiCity: "El Oued", country: "Algeria" },
+  { name: "El Tarf", apiCity: "El Tarf", country: "Algeria" },
+  { name: "Ghardaïa", apiCity: "Ghardaia", country: "Algeria" },
+  { name: "Guelma", apiCity: "Guelma", country: "Algeria" },
+  { name: "Illizi", apiCity: "Illizi", country: "Algeria" },
+  { name: "In Guezzam", apiCity: "In Guezzam", country: "Algeria" },
+  { name: "In Salah", apiCity: "In Salah", country: "Algeria" },
+  { name: "Jijel", apiCity: "Jijel", country: "Algeria" },
+  { name: "Khenchela", apiCity: "Khenchela", country: "Algeria" },
+  { name: "Laghouat", apiCity: "Laghouat", country: "Algeria" },
+  { name: "Mascara", apiCity: "Mascara", country: "Algeria" },
+  { name: "Médéa", apiCity: "Medea", country: "Algeria" },
+  { name: "Mila", apiCity: "Mila", country: "Algeria" },
+  { name: "Mostaganem", apiCity: "Mostaganem", country: "Algeria" },
+  { name: "Msila", apiCity: "Msila", country: "Algeria" },
+  { name: "Naâma", apiCity: "Naama", country: "Algeria" },
+  { name: "Oum El Bouaghi", apiCity: "Oum El Bouaghi", country: "Algeria" },
+  { name: "Ouled Djellal", apiCity: "Ouled Djellal", country: "Algeria" },
+  { name: "Relizane", apiCity: "Relizane", country: "Algeria" },
+  { name: "Saïda", apiCity: "Saida", country: "Algeria" },
+  { name: "Sétif", apiCity: "Setif", country: "Algeria" },
+  { name: "Sidi Bel Abbès", apiCity: "Sidi Bel Abbes", country: "Algeria" },
+  { name: "Skikda", apiCity: "Skikda", country: "Algeria" },
+  { name: "Souk Ahras", apiCity: "Souk Ahras", country: "Algeria" },
+  { name: "Tamanrasset", apiCity: "Tamanrasset", country: "Algeria" },
+  { name: "Tébessa", apiCity: "Tebessa", country: "Algeria" },
+  { name: "Tiaret", apiCity: "Tiaret", country: "Algeria" },
+  { name: "Tipaza", apiCity: "Tipaza", country: "Algeria" },
+  { name: "Tissemsilt", apiCity: "Tissemsilt", country: "Algeria" },
+  { name: "Tlemcen", apiCity: "Tlemcen", country: "Algeria" },
+  { name: "Timimoun", apiCity: "Timimoun", country: "Algeria" },
+  { name: "Touggourt", apiCity: "Touggourt", country: "Algeria" },
 ];
 
 export default function PrayerTimes() {
@@ -54,7 +128,7 @@ export default function PrayerTimes() {
 
   const fetchPrayerTimes = async (city: CityData) => {
     try {
-      setLoading(true);
+      // setLoading(true);
       setError(null);
 
       const today = new Date();
@@ -253,29 +327,45 @@ export default function PrayerTimes() {
                 <span className="text-lg md:text-2xl  font-bold text-sky-900">
                   Prayer times at
                 </span>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      // variant={"outline"}
-                      variant="outline"
-                      className="p-0 h-auto text-xl md:text-3xl font-bold bg-sky-50 text-blue-600 hover:text-blue-900 cursor-pointer"
-                    >
-                      {selectedCity.name}
-                      <ChevronDown size={20} className="font-bold text-4xl" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="bg-slate-100 min-w-40">
-                    {cities.map((city) => (
-                      <DropdownMenuItem
-                        key={city.name}
-                        onClick={() => setSelectedCity(city)}
-                        className="cursor-pointer text-lg font-semibold text-sky-800 hover:border "
-                      >
-                        {city.name}
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <Select
+                  value={selectedCity.apiCity} // control by apiCity (unique, safe string)
+                  onValueChange={(value) => {
+                    const city = cities.find((c) => c.apiCity === value);
+                    if (city) setSelectedCity(city);
+                  }}
+                >
+                  <SelectTrigger className="group pl-2 h-auto text-xl md:text-2xl font-bold bg-sky-50 text-blue-600 group-hover:text-blue-900 cursor-pointer">
+                    {selectedCity.name}
+                  </SelectTrigger>
+
+                  <SelectContent className="min-w-40 h-96 sm:h-72">
+                    <SelectGroup>
+                      <SelectLabel>Popular cities</SelectLabel>
+                      {cities.slice(0, 7).map((city) => (
+                        <SelectItem
+                          key={city.apiCity}
+                          value={city.apiCity}
+                          className="cursor-pointer text-lg font-semibold text-sky-900 hover:text-blue-900"
+                        >
+                          {city.name}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+
+                    <SelectGroup>
+                      <SelectSeparator />
+                      {cities.slice(7).map((city) => (
+                        <SelectItem
+                          key={city.apiCity}
+                          value={city.apiCity}
+                          className="cursor-pointer text-lg font-semibold text-sky-800"
+                        >
+                          {city.name}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
               </div>
               <div className="inline-flex flex-col sm:flex-row ">
                 <p className="text-lg font-semibold text-sky-900">
