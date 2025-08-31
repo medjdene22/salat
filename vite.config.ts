@@ -23,4 +23,12 @@ export default defineConfig({
       "@": resolve(__dirname, "./src"),
     },
   },
+<<<<<<< Updated upstream
 });
+=======
+    server: {
+        host: true, // allows external access
+        allowedHosts: ['salat.fibladi.com'], // add your domain here
+    },
+})
+>>>>>>> Stashed changes
