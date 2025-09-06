@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  react-app:
+    build: .
+    container_name: salat-dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app              # mount local code
+      - /app/node_modules   # keep container's node_modules separate
+    environment:
+      - CHOKIDAR_USEPOLLING=true  # fix file change detection in Docker
+    stdin_open: true  # keep dev server interactive
+    tty: true
