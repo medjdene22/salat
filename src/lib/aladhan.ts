@@ -1,0 +1,195 @@
+export type Timings = {
+  Fajr: string;
+  Dhuhr: string;
+  Asr: string;
+  Maghrib: string;
+  Isha: string;
+  Sunrise?: string;
+};
+
+export interface TimingsResponse {
+  code: number;
+  status: string;
+  data: {
+    timings: Timings;
+    date: {
+      readable: string;
+      timestamp: string;
+      gregorian: {
+        date: string; // DD-MM-YYYY
+        weekday: { en: string };
+      };
+      hijri: {
+        date: string; // DD-MM-YYYY
+        day: string;
+        month: { en: string; ar: string; number: number };
+        year: string;
+        weekday: { en: string; ar?: string };
+      };
+    };
+    meta: {
+      timezone: string;
+      method: { id: number; name: string };
+    };
+  };
+}
+
+export interface CalendarDay {
+  date: {
+    readable: string;
+    gregorian: {
+      date: string; // DD-MM-YYYY
+      weekday: { en: string };
+    };
+    hijri: {
+      date: string; // DD-MM-YYYY
+      day: string;
+      month: { en: string; ar: string; number: number };
+      year: string;
+      weekday: { en: string; ar?: string };
+    };
+  };
+  timings: Timings;
+}
+
+export interface CalendarResponse {
+  code: number;
+  status: string;
+  data: CalendarDay[];
+}
+
+const BASE = "https://api.aladhan.com/v1";
+
+export async function fetchTimingsByCity(
+  date: string,
+  city: string,
+  country: string,
+  method = 19,
+): Promise<TimingsResponse> {
+  const url = `${BASE}/timingsByCity/${encodeURIComponent(date)}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${method}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to fetch timings: ${res.status}`);
+  return res.json();
+}
+
+export async function fetchCalendarByCity(
+  month: number,
+  year: number,
+  city: string,
+  country: string,
+  method = 19,
+): Promise<CalendarResponse> {
+  const url = `${BASE}/calendarByCity/${year}/${month}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${method}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to fetch calendar: ${res.status}`);
+  return res.json();
+}
+
+export function formatHijri(
+  h: TimingsResponse["data"]["date"]["hijri"],
+): string {
+  const day = h.day;
+  const month = h.month.en;
+  const year = h.year;
+  return `${day} ${month} ${year}`;
+}
+
+export function toDDMMYYYY(d: Date): string {
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = d.getFullYear();
+  return `${dd}-${mm}-${yyyy}`;
+}
+
+export type PrayerName = "Fajr" | "Dhuhr" | "Asr" | "Maghrib" | "Isha";
+
+export interface NextPrayerInfo {
+  name: PrayerName;
+  time: string;
+  isNextDay: boolean;
+  remainingTime: string;
+  remainingMinutes: number;
+  remainingSeconds: number;
+}
+
+export function getNextPrayer(
+  timings: Timings,
+  tomorrowFajr?: string,
+  currentTime: Date = new Date(),
+): NextPrayerInfo {
+  const prayerTimes: Array<{ name: PrayerName; time: string }> = [
+    { name: "Fajr", time: timings.Fajr.split(" ")[0] },
+    { name: "Dhuhr", time: timings.Dhuhr.split(" ")[0] },
+    { name: "Asr", time: timings.Asr.split(" ")[0] },
+    { name: "Maghrib", time: timings.Maghrib.split(" ")[0] },
+    { name: "Isha", time: timings.Isha.split(" ")[0] },
+  ];
+
+  const currentTimeStr = currentTime.toTimeString().substring(0, 5); // HH:MM format
+
+  // Helper function to calculate remaining time
+  const calculateRemainingTime = (
+    prayerTime: string,
+    isNextDay: boolean = false,
+  ) => {
+    const [prayerHour, prayerMinute] = prayerTime.split(":").map(Number);
+
+    let targetTime = new Date(currentTime);
+    if (isNextDay) {
+      targetTime.setDate(targetTime.getDate() + 1);
+    }
+    targetTime.setHours(prayerHour, prayerMinute, 0, 0);
+
+    const timeDiff = targetTime.getTime() - currentTime.getTime();
+    const totalSeconds = Math.floor(timeDiff / 1000);
+    const totalMinutes = Math.floor(totalSeconds / 60);
+
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    const seconds = totalSeconds % 60;
+
+    let remainingTimeStr = "";
+    if (hours > 0) {
+      remainingTimeStr = `${hours}h ${minutes}min`;
+    } else {
+      remainingTimeStr = `${minutes}min`;
+    }
+
+    return {
+      remainingTime: remainingTimeStr,
+      remainingMinutes: totalMinutes,
+      remainingSeconds: totalSeconds,
+    };
+  };
+
+  // Find next prayer today
+  for (const prayer of prayerTimes) {
+    if (prayer.time > currentTimeStr) {
+      const { remainingTime, remainingMinutes, remainingSeconds } =
+        calculateRemainingTime(prayer.time);
+      return {
+        name: prayer.name,
+        time: prayer.time,
+        isNextDay: false,
+        remainingTime,
+        remainingMinutes,
+        remainingSeconds,
+      };
+    }
+  }
+
+  // If no prayer is left today, next prayer is tomorrow's Fajr
+  const nextFajrTime =
+    tomorrowFajr?.split(" ")[0] || timings.Fajr.split(" ")[0];
+  const { remainingTime, remainingMinutes, remainingSeconds } =
+    calculateRemainingTime(nextFajrTime, true);
+
+  return {
+    name: "Fajr",
+    time: nextFajrTime,
+    isNextDay: true,
+    remainingTime,
+    remainingMinutes,
+    remainingSeconds,
+  };
+}

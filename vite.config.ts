@@ -23,8 +23,8 @@ export default defineConfig({
       "@": resolve(__dirname, "./src"),
     },
   },
-    server: {
-        host: true, // allows external access
-        allowedHosts: ['salat.fibladi.com'], // add your domain here
-    },
+  server: {
+    host: true, // allows external access
+    allowedHosts: ["salat.fibladi.com"], // add your domain here
+  },
 });
