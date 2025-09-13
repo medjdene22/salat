@@ -10,42 +10,42 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PrayerOldRouteImport } from './routes/prayer-old'
-import { Route as PrayerRouteImport } from ../routesolder'
+import { Route as IndexRouteImport } from './routes/index'
 
 const PrayerOldRoute = PrayerOldRouteImport.update({
   id: '/prayer-old',
   path: '/prayer-old',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrayerRoute = PrayerRouteImport.update({
-  id: '/prayer',
-  path: '/prayer',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/prayer': typeof PrayerRoute
+  '/': typeof IndexRoute
   '/prayer-old': typeof PrayerOldRoute
 }
 export interface FileRoutesByTo {
-  '/prayer': typeof PrayerRoute
+  '/': typeof IndexRoute
   '/prayer-old': typeof PrayerOldRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/prayer': typeof PrayerRoute
+  '/': typeof IndexRoute
   '/prayer-old': typeof PrayerOldRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/prayer' | '/prayer-old'
+  fullPaths: '/' | '/prayer-old'
   fileRoutesByTo: FileRoutesByTo
-  to: '/prayer' | '/prayer-old'
-  id: '__root__' | '/prayer' | '/prayer-old'
+  to: '/' | '/prayer-old'
+  id: '__root__' | '/' | '/prayer-old'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  PrayerRoute: typeof PrayerRoute
+  IndexRoute: typeof IndexRoute
   PrayerOldRoute: typeof PrayerOldRoute
 }
 
@@ -58,18 +58,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrayerOldRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/prayer': {
-      id: '/prayer'
-      path: '/prayer'
-      fullPath: '/prayer'
-      preLoaderRoute: typeof PrayerRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  PrayerRoute: PrayerRoute,
+  IndexRoute: IndexRoute,
   PrayerOldRoute: PrayerOldRoute,
 }
 export const routeTree = rootRouteImport
