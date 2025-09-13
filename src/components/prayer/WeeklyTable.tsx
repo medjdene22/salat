@@ -1,4 +1,5 @@
 import { formatHijri, type CalendarDay } from "@/lib/aladhan";
+import { translateDayToFrench } from "@/routes";
 
 export default function WeeklyTable({ days }: { days: CalendarDay[] }) {
   return (
@@ -20,7 +21,8 @@ export default function WeeklyTable({ days }: { days: CalendarDay[] }) {
             <tr key={i} className="group cursor-pointer">
               <td className="px-4 py-3 text-slate-700 border-t border-b border-neutral-400 first:border-l last:border-r first:rounded-l-lg bg-white group-hover:bg-slate-100">
                 <p>
-                  {d.date.gregorian.weekday.en} {formatHijri(d.date.hijri)},
+                  {translateDayToFrench(d.date.gregorian.weekday.en)}{" "}
+                  {formatHijri(d.date.hijri)},
                 </p>
                 <p>{d.date.readable}</p>
               </td>

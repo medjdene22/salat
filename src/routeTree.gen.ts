@@ -9,48 +9,55 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as PrayerRouteImport } from './routes/prayer'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as PrayerOldRouteImport } from './routes/prayer-old'
+import { Route as PrayerRouteImport } from ../routesolder'
 
+const PrayerOldRoute = PrayerOldRouteImport.update({
+  id: '/prayer-old',
+  path: '/prayer-old',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrayerRoute = PrayerRouteImport.update({
   id: '/prayer',
   path: '/prayer',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/prayer': typeof PrayerRoute
+  '/prayer-old': typeof PrayerOldRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/prayer': typeof PrayerRoute
+  '/prayer-old': typeof PrayerOldRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/prayer': typeof PrayerRoute
+  '/prayer-old': typeof PrayerOldRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/prayer'
+  fullPaths: '/prayer' | '/prayer-old'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/prayer'
-  id: '__root__' | '/' | '/prayer'
+  to: '/prayer' | '/prayer-old'
+  id: '__root__' | '/prayer' | '/prayer-old'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   PrayerRoute: typeof PrayerRoute
+  PrayerOldRoute: typeof PrayerOldRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/prayer-old': {
+      id: '/prayer-old'
+      path: '/prayer-old'
+      fullPath: '/prayer-old'
+      preLoaderRoute: typeof PrayerOldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/prayer': {
       id: '/prayer'
       path: '/prayer'
@@ -58,19 +65,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrayerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   PrayerRoute: PrayerRoute,
+  PrayerOldRoute: PrayerOldRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

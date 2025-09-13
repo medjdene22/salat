@@ -1,32 +1,32 @@
-import clsx from 'clsx'
-import { Link, useLocation } from '@tanstack/react-router'
-import React from 'react'
-import logoUrl from '@/fibladi-logo.svg?url'
+import clsx from "clsx";
+import { Link, useLocation } from "@tanstack/react-router";
+import React from "react";
+import logoUrl from "@/fibladi-logo.svg?url";
 
 interface Props {
-  className?: string
-  size?: string
-  label?: string
+  className?: string;
+  size?: string;
+  label?: string;
 }
 
 const Logo: React.FC<Props> = ({
   className,
-  size = 'size-12 sm:size-14',
-  label = 'News', // default text
+  size = "size-12 sm:size-14",
+  label = "News", // default text
 }) => {
-  const pathname = useLocation().pathname
+  const pathname = useLocation().pathname;
 
-  const homePath = pathname.startsWith('/news/fr')
-    ? '/news/fr'
-    : pathname.startsWith('/news/')
-      ? '/news'
-      : pathname
+  const homePath = pathname.startsWith("/news/fr")
+    ? "/news/fr"
+    : pathname.startsWith("/news/")
+      ? "/news"
+      : pathname;
 
   return (
     <Link
       to={homePath}
       className={clsx(
-        'inline-flex items-center gap-2.5', // flex + vertical centering + space between
+        "inline-flex items-center  gap-2.5", // flex + vertical centering + space between
         className,
         size,
       )}
@@ -36,7 +36,7 @@ const Logo: React.FC<Props> = ({
         {label}
       </span>
     </Link>
-  )
-}
+  );
+};
 
-export default Logo
+export default Logo;

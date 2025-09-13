@@ -2,6 +2,8 @@
 import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 import { Input } from "../ui/input";
+import { ExampleCombobox } from "../example-combobox";
+import ExampleCreatableSelect from "./select";
 
 const COUNTRIES: Record<string, string[]> = {
   Algeria: [
@@ -33,35 +35,34 @@ export default function CitySelector({
 
   return (
     <div className=" bg-white py-4 md:py-6 w-full ">
-      <div className="flex flex-row md:items-end gap-x-4 ">
-        <div className="flex w-full">
-          <Input
-            className="h-13 w-full bg-secondary focus:bg-neutral-300 md:text-lg md:font-medium rounded-r-none border-r-1 border-neutral-300"
+      <div className="flex flex-col sm:flex-row justify-between items-center  gap-4 ">
+        <h2 className="text-lg font-semibold text-slate-900">Emplacement</h2>
+        <Input
+          className="h-13 w-full sm:w-1/2 md:w-1/3  bg-[#eef5fd] focus:bg-blue-100 md:text-lg md:font-medium   border-neutral-300 border border-blue-100"
+          type="text"
+          placeholder="city"
+          value={city}
+          onChange={(e) => onChange({ city: e.target.value })}
+        />
+        <div className="flex  justify-between  gap-4 ">
+          {/*<Input
+            className="h-13 w-full bg-blue-200 focus:bg-blue-300 md:text-lg md:font-medium rounded-r-none border-r-1 border-neutral-300"
             type="text"
             placeholder="country"
             value={country}
             onChange={(e) => onChange({ country: e.target.value })}
-          />
-          <Input
-            className="h-13 w-full  bg-secondary focus:bg-neutral-300 md:text-lg md:font-medium rounded-l-none border-l-1 border-neutral-300"
-            type="text"
-            placeholder="city"
-            value={city}
-            onChange={(e) => onChange({ city: e.target.value })}
-          />
-        </div>
-        <div>
-          <Button
-            variant="secondary"
-            onClick={onSubmit}
-            className="h-13  px-6 cursor-pointer"
-          >
-            <Search
-              className="size-6 text-neutral-500 font-bold"
-              strokeWidth="2"
-            />
-            Trouver
-          </Button>
+          />*/}
+
+          <div>
+            <Button
+              variant="outline"
+              onClick={onSubmit}
+              className="h-13 text-neutral-800 px-6 cursor-pointer bg-[#eef5fd] hover:bg-blue-100"
+            >
+              <Search className="size-6  font-bold" strokeWidth="2" />
+              Trouver
+            </Button>
+          </div>
         </div>
       </div>
     </div>
