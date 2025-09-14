@@ -46,9 +46,7 @@ const Header: FC<HeaderProps> = ({ bottomBorder, className }) => {
           <div className="mx-2.5 flex ">
             <HamburgerBtnMenu type="product-quick-view" />
           </div>
-          {pathname.startsWith("/news") && (
-            <Logo label={isFR ? "News" : "اخبار"} />
-          )}
+          <Logo label={isFR ? "Salat" : "صلاة"} />
         </div>
 
         {/* Right section */}
