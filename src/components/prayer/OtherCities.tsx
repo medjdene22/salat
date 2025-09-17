@@ -1,6 +1,6 @@
 import { Button } from "../ui/button";
 
-const CITIES = [
+export const CITIES = [
   "Adrar",
   "Aïn Defla",
   "Aïn Témouchent",
@@ -58,6 +58,21 @@ const CITIES = [
   "Touggourt",
   "Timimoun",
 ];
+
+function normalize(str: string): string {
+  return str
+    .normalize("NFD") // split accents from letters
+    .replace(/[\u0300-\u036f]/g, "") // remove accents
+    .toLowerCase();
+}
+
+export function searchCities(query: string): string[] {
+  if (!query.trim()) return Array.from(CITIES);
+
+  const normalizedQuery = normalize(query);
+
+  return CITIES.filter((city) => normalize(city).includes(normalizedQuery));
+}
 
 type OtherCitiesProps = {
   onChange: (next: { city?: string }) => void;

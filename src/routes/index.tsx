@@ -18,6 +18,7 @@ import PrayerCard from "@/components/prayer/PrayerCard";
 import WeeklyTable from "@/components/prayer/WeeklyTable";
 import OtherCities from "@/components/prayer/OtherCities";
 import Cookies from "js-cookie";
+import { useSharedState } from "@/hooks/SharedStateContext";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/")({
 
 function RouteComponent() {
   const [country, setCountry] = useState("Algeria");
-  const [city, setCity] = useState(Cookies.get("city") ?? "Algiers");
+  const { city, setCity } = useSharedState();
   const [cityserch, setCitySearch] = useState(Cookies.get("city") ?? "Algiers");
 
   const [todayData, setTodayData] = useState<TimingsResponse | null>(null);
@@ -89,6 +90,7 @@ function RouteComponent() {
 
   useEffect(() => {
     loadData();
+    setCitySearch(city);
   }, [city]);
 
   const timings: Timings | null = todayData?.data.timings ?? null;
@@ -128,20 +130,22 @@ function RouteComponent() {
     <main className="min-h-screen bg-background  ">
       <div className="container mx-auto max-w-5xl mt-5 pb-2">
         {/* Location search */}
-        <section className="flex items-center justify-center gap-8">
-          <CitySelector
-            country={country}
-            city={cityserch}
-            onChange={(next) => {
-              if (next.country !== undefined) setCountry(next.country);
-              if (next.city !== undefined) setCitySearch(next.city);
-            }}
-            onSubmit={() => {
-              setCity(cityserch);
-              loadData();
-            }}
-          />
-        </section>
+        {/*<section className="flex items-center justify-center gap-8">*/}
+        <CitySelector
+          country={country}
+          city={cityserch}
+          onChange={(next) => {
+            console.log("handleCitySelect", next.city);
+
+            if (next.country !== undefined) setCountry(next.country);
+            if (next.city !== undefined) setCity(next.city);
+          }}
+          onSubmit={() => {
+            setCity(cityserch);
+            loadData();
+          }}
+        />
+        {/*</section>*/}
       </div>
 
       <hr className="h-2 w-full " />
@@ -173,7 +177,7 @@ function RouteComponent() {
           )}
 
           {timings && nextPrayer && (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-y-8 gap-x-8">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-y-8 gap-x-8">
               <PrayerCard
                 name="Fajr"
                 time={timings.Fajr.split(" ")[0]}
@@ -235,7 +239,7 @@ function RouteComponent() {
             onChange={(next: { city?: string }) => {
               if (next.city === undefined) return;
               setCity(next.city);
-              setCitySearch(next.city);
+              // setCitySearch(next.city);
 
               window.scrollTo({ top: 0, behavior: "smooth" });
               console.log(city);

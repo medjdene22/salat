@@ -10,6 +10,7 @@ import { useIsFr } from "@/hooks/use-is-fr";
 import Footer from "@/components/footer/footer";
 import LeftSidebarNavigation from "@/components/hearder/left-sidebar-navigation";
 import AsideSidebarNavigation from "@/components/hearder/right-sidebar-navigation";
+import { SharedStateProvider } from "@/hooks/SharedStateContext";
 // import Footer from "@/components/footer/footer";
 // import LeftSidebarNavigation from "@/components/hearder/left-sidebar-navigation";
 // import AsideSidebarNavigation from "@/components/hearder/right-sidebar-navigation";
@@ -25,17 +26,18 @@ export const Route = createRootRoute({
         )}
       >
         <HeadContent />
+        <SharedStateProvider>
+          <ThemeProvider>
+            <Aside.Provider>
+              <Header bottomBorder />
 
-        <ThemeProvider>
-          <Aside.Provider>
-            <Header bottomBorder />
-
-            <Outlet />
-            <Footer />
-            <AsideSidebarNavigation />
-            <LeftSidebarNavigation />
-          </Aside.Provider>
-        </ThemeProvider>
+              <Outlet />
+              <Footer />
+              <AsideSidebarNavigation />
+              <LeftSidebarNavigation />
+            </Aside.Provider>
+          </ThemeProvider>
+        </SharedStateProvider>
       </div>
     );
   },

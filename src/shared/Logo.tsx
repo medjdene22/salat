@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { Link, useLocation } from "@tanstack/react-router";
 import React from "react";
-import logoUrl from "@/fibladi-logo.svg?url";
+import logoUrl from "@/salat.svg?url";
 
 interface Props {
   className?: string;
