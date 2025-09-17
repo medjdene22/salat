@@ -8,10 +8,12 @@ import { CITIES } from "../prayer/OtherCities";
 import { Disclosure, DisclosureButton } from "@headlessui/react";
 import { Link, useRouter } from "@tanstack/react-router";
 import Cookies from "js-cookie";
+import { useSharedState } from "@/hooks/SharedStateContext";
+import { cn } from "@/lib/utils";
 
 const AsideSidebarNavigation = () => {
   const isFR = useIsFr();
-  const router = useRouter();
+  const { city: currentCity, setCity } = useSharedState();
 
   return (
     <Aside
@@ -29,13 +31,19 @@ const AsideSidebarNavigation = () => {
               <Disclosure
                 onClick={() => {
                   Cookies.set("city", city);
-                  window.location.reload();
+                  setCity(city);
                 }}
                 key={city}
                 as="li"
                 // className="text-neutral-900 dark:text-white"
               >
-                <span className="flex w-full cursor-pointer rounded-lg px-3 py-2.5 text-start text-sm font-medium tracking-wide uppercase hover:bg-neutral-100 dark:hover:bg-neutral-700">
+                <span
+                  className={cn(
+                    "flex w-full cursor-pointer rounded-lg px-3 py-2.5 text-start text-sm font-medium tracking-wide uppercase hover:bg-lime-100 hover:text-neutral-800 dark:hover:bg-neutral-700",
+                    city === currentCity &&
+                      "bg-lime-600 hover:bg-lime-500 text-white hover:text-white dark:bg-neutral-700",
+                  )}
+                >
                   <DisclosureButton
                     as="div"
                     className="w-full text-start font-semibold"

@@ -11,7 +11,7 @@ export default function PrayerCard({
 }) {
   if (isNext) {
     return (
-      <div className="rounded-xl   bg-lime-600 px-4 md:px-5 cursor-pointer py-2 md:py-3 text-neutral-50 text-center  flex flex-col justify-center  w-2/3 sm:w-2/6 gap-y-1.5 shadow-xl shadow-black/15">
+      <div className="rounded-xl hover:scale-105 transition-all duration-300  bg-lime-600 px-4 md:px-5 cursor-pointer py-2 md:py-3 text-neutral-50 text-center  flex flex-col justify-center  w-2/3 sm:w-2/6 gap-y-1.5 shadow-xl shadow-black/15">
         <div className="flex items-center justify-center whitespace-nowrap">
           <p className="text-lg font-medium">Prochaine Prière&nbsp;</p>
           <h3 className="text-xl font-bold ">{": " + name}</h3>
@@ -25,7 +25,7 @@ export default function PrayerCard({
     );
   }
   return (
-    <div className="rounded-xl border   bg-[#eef5fd] hover:bg-blue-100 cursor-pointer p-4 md:p-5 shadow-sm flex flex-col items-center w-1/3 sm:w-1/6">
+    <div className="rounded-xl border hover:scale-105 transition-all duration-300   bg-[#eef5fd] hover:bg-blue-100 cursor-pointer p-4 md:p-5 shadow-sm flex flex-col items-center w-1/3 sm:w-1/6">
       <div className="text-base font-medium text-slate-900">{name}</div>
       <div className="mt-1 text-xl font-medium tracking-tight text-slate-900 tabular-nums">
         {time}
