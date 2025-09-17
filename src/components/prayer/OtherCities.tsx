@@ -1,6 +1,6 @@
 import { Button } from "../ui/button";
 
-const CITIES = [
+export const CITIES = [
   "Adrar",
   "Aïn Defla",
   "Aïn Témouchent",

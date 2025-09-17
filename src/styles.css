@@ -150,7 +150,7 @@ code {
   margin-inline: auto;
   padding-inline: 1rem;
   @media screen and (min-width: 1536px) {
-    padding-inline: 8rem;
+    /*padding-inline: 8rem;*/
   }
 }
 

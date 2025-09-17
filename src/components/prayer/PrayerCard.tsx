@@ -11,8 +11,8 @@ export default function PrayerCard({
 }) {
   if (isNext) {
     return (
-      <div className="rounded-xl border  bg-lime-600 px-4 md:px-5 cursor-pointer py-2 md:py-3 text-neutral-50 text-center  flex flex-col justify-center  w-1/2 sm:w-2/6 gap-y-1.5 shadow-xl shadow-black/15">
-        <div className="flex items-center justify-center">
+      <div className="rounded-xl   bg-lime-600 px-4 md:px-5 cursor-pointer py-2 md:py-3 text-neutral-50 text-center  flex flex-col justify-center  w-2/3 sm:w-2/6 gap-y-1.5 shadow-xl shadow-black/15">
+        <div className="flex items-center justify-center whitespace-nowrap">
           <p className="text-lg font-medium">Prochaine Prière&nbsp;</p>
           <h3 className="text-xl font-bold ">{": " + name}</h3>
         </div>

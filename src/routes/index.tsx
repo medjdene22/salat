@@ -173,7 +173,7 @@ function RouteComponent() {
           )}
 
           {timings && nextPrayer && (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-y-8 gap-x-8">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-y-8 gap-x-8">
               <PrayerCard
                 name="Fajr"
                 time={timings.Fajr.split(" ")[0]}
