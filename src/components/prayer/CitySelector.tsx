@@ -37,7 +37,7 @@ export default function CitySelector({
   onChange: (next: { country?: string; city?: string }) => void;
   onSubmit: () => void;
 }) {
-  const [query, setQuery] = useState(city);
+  const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [filteredCities, setFilteredCities] = useState<string[]>([]);
   const searchRef = useRef<HTMLButtonElement>(null);
@@ -63,7 +63,7 @@ export default function CitySelector({
 
   const handleCitySelect = (city: string) => {
     onChange({ city: city });
-    setQuery(city);
+    // setQuery(city);
     setIsOpen(false);
   };
   // const cities = useMemo(() => COUNTRIES[country] ?? [], [country]);
