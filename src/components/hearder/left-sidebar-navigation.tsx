@@ -44,24 +44,10 @@ const LeftSidebarNavigation = () => {
     },
     {
       id: 2,
-      name: "الرئيسية الأخبار",
-      href: "/news",
+      name: "صلاة",
+      href: "/",
     },
-    {
-      id: 3,
-      name: "أخباري",
-      href: "https://ana.fibladi.com/ar/news",
-    },
-    {
-      id: 4,
-      name: "اشتراكاتي",
-      href: "https://ana.fibladi.com/ar/managesub/type/News",
-    },
-    {
-      id: 5,
-      name: "تنبيهاتي",
-      href: "https://ana.fibladi.com/ar/managesearch/type/News",
-    },
+
     {
       id: 0,
       name: "",
@@ -81,52 +67,64 @@ const LeftSidebarNavigation = () => {
 
   const isFR = useIsFr();
 
-  const { userName, userImageUrl } = getUserInfo();
+  const { userName, userImageUrl, typeAbonne } = getUserInfo();
 
   return (
     <Aside
       isFr={isFR}
       openFrom={isFR ? "left" : "right"}
       type="product-quick-view"
-      heading={userSpace(isFR, userName, userImageUrl)}
+      heading={userSpace(isFR, userName, userImageUrl, typeAbonne)}
       // logoOnHeading
       contentMaxWidthClassName="max-w-md"
     >
       <div className="flex h-full flex-col" dir={isFR ? "ltr" : "rtl"}>
-        <div className="hidden-scrollbar flex-1 overflow-x-hidden overflow-y-auto py-6">
-          <SidebarNavigation data={isFR ? navigationMenu : navigationMenuAr} />
-          <div className="flex items-center justify-between gap-x-2.5 px-2">
+        <div className="hidden-scrollbar flex-1 overflow-x-hidden overflow-y-auto ">
+          <div className="flex items-center justify-end gap-x-1 ">
+            <LangSwitch reverse />
             <SwitchDarkMode />
-            <LangSwitch />
           </div>
+          <SidebarNavigation data={isFR ? navigationMenu : navigationMenuAr} />
         </div>
       </div>
     </Aside>
   );
 };
 
-const userSpace = (isFr = false, userName: string, userImageUrl: string) => {
+const userSpace = (
+  isFr = false,
+  userName: string,
+  userImageUrl: string,
+  typeAbonne: string | undefined,
+) => {
   return (
-    <div className="relative flex items-center gap-x-3">
+    <div className="relative flex  gap-x-3 my-1.25">
       <Avatar
-        alt="avatar"
         src={userImageUrl}
         // width={90}
         // height={48}
-        className="size-20 rounded-full object-cover"
+        className="size-20 rounded-full object-cover  bg-black"
       />
       <div className="grow space-y-0">
-        <p className="text-base font-semibold pb-1">
+        <p className="text-base font-semibold">
           {isFr ? "bienvenue" : "مرحباً"}
         </p>
 
-        <h4 className="text-xl font-bold">
+        <h4 className="text-xl font-bold ">
           {userName}
           <a
             href={`https://anabeta.fibladi.com/presentation`}
             className="absolute inset-0"
           />
         </h4>
+
+        <p className="text-base font-bold ">
+          {typeAbonne === "Start" ||
+          typeAbonne?.startsWith("P") ||
+          typeAbonne?.startsWith("Enter")
+            ? "Premium"
+            : "Gratuit"}
+        </p>
 
         {/*<LangSwitch />*/}
       </div>

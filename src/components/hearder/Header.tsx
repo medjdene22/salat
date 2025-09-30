@@ -34,9 +34,11 @@ const Header: FC<HeaderProps> = ({ bottomBorder, className }) => {
     <header
       dir={isFR ? "ltr" : "rtl"}
       className={clsx(
-        "relative z-20 bg-neutral-100 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700",
+        "relative z-20 bg-[#eef5fd] dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 ",
         bottomBorder && "border-b",
         !bottomBorder && "has-[.header-popover-full-panel]:border-b",
+        isFR ? "font-family-be-vietnam-pro" : "font-family-Kufi",
+
         className,
       )}
     >
@@ -46,7 +48,10 @@ const Header: FC<HeaderProps> = ({ bottomBorder, className }) => {
           <div className="mx-2.5 flex ">
             <HamburgerBtnMenu type="product-quick-view" />
           </div>
-          <Logo label={isFR ? "Salat" : "صلاة"} />
+          <Logo
+            label={isFR ? "Horaires des prières" : "أوقات الصلاة"}
+            textclassName=" text-nowrap"
+          />
         </div>
 
         {/* Right section */}
@@ -60,7 +65,7 @@ const Header: FC<HeaderProps> = ({ bottomBorder, className }) => {
                 href={`https://ana.fibladi.com/${isFR ? "fr" : "ar"}/ads/create/`}
                 className="font-semibold text-base"
               >
-                {isFR ? "Post" : "نشر"}
+                {isFR ? "Post" : "أنشر"}
               </a>
             </Button>
           </div>
@@ -74,7 +79,7 @@ const Header: FC<HeaderProps> = ({ bottomBorder, className }) => {
 
           {/* <NotifyDropdown className="me-3" /> */}
           {/* <AvatarDropdown /> */}
-          <div className="ms-2.5 flex ">
+          <div className="ms-2.5 hidden sm:flex ">
             <HamburgerBtnMenu type="sidebar-navigation" />
           </div>
         </div>

@@ -1,5 +1,5 @@
 export const getApps2 = async () => {
-  const res = await fetch("https://fibladi.com/app/menu_inline_svg.php", {
+  const res = await fetch("https://beta.fibladi.com/app/apps.json", {
     method: "GET",
     headers: {
       Accept: "application/json",

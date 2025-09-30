@@ -1,45 +1,51 @@
 import {
   Facebook01Icon,
-  Mail01Icon,
+  Linkedin01Icon,
   NewTwitterIcon,
-  YoutubeIcon,
-} from '@hugeicons/core-free-icons'
-import { HugeiconsIcon } from '@hugeicons/react'
-import clsx from 'clsx'
-import { Link } from '@tanstack/react-router'
-import type { FC } from 'react'
+  InstagramFreeIcons,
+  TiktokIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import clsx from "clsx";
+import { Link } from "@tanstack/react-router";
+import type { FC } from "react";
 
 interface Props {
-  className?: string
-  socials?: typeof socialsDemo
+  className?: string;
+  socials?: typeof socialsDemo;
 }
 
 const socialsDemo = [
   {
-    name: 'Facebook',
-    href: 'https://www.facebook.com/',
+    name: "Facebook",
+    href: "https://web.facebook.com/fibladicom/",
     icon: Facebook01Icon,
   },
   {
-    name: 'Email',
-    href: 'mailto:example@example.com',
-    icon: Mail01Icon,
+    name: "Instagram",
+    href: "https://www.instagram.com/fibladi_com",
+    icon: InstagramFreeIcons,
   },
   {
-    name: 'Twitter',
-    href: 'https://x.com/example',
+    name: "Twitter",
+    href: "https://x.com/fibladi",
     icon: NewTwitterIcon,
   },
   {
-    name: 'Youtube',
-    href: 'https://www.youtube.com/@example',
-    icon: YoutubeIcon,
+    name: "Linkedin",
+    href: "https://www.linkedin.com/company/27135741/",
+    icon: Linkedin01Icon,
   },
-]
+  {
+    name: "Tiktok",
+    href: "https://www.tiktok.com/@fibladi_com",
+    icon: TiktokIcon,
+  },
+];
 
 const SocialsList1: FC<Props> = ({ className, socials = socialsDemo }) => {
   return (
-    <div className={clsx('flex flex-col gap-y-4', className)}>
+    <div className={clsx("flex flex-col gap-y-4", className)}>
       {socials.map((item, index) => (
         <Link
           to={item.href}
@@ -53,7 +59,7 @@ const SocialsList1: FC<Props> = ({ className, socials = socialsDemo }) => {
         </Link>
       ))}
     </div>
-  )
-}
+  );
+};
 
-export default SocialsList1
+export default SocialsList1;

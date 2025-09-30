@@ -18,7 +18,7 @@ export default function Snowfield({ lang }: { lang: 'fr' | 'ar' }) {
   }
 
   return (
-    <div className="search">
+    <div className="search mt-1">
       <form className="relative" onSubmit={handleSubmit}>
         <input
           id="snowfield-search"
