@@ -40,6 +40,8 @@ export interface CalendarDay {
     gregorian: {
       date: string; // DD-MM-YYYY
       weekday: { en: string };
+      month: { en: string };
+      year: string;
     };
     hijri: {
       date: string; // DD-MM-YYYY
@@ -87,9 +89,10 @@ export async function fetchCalendarByCity(
 
 export function formatHijri(
   h: TimingsResponse["data"]["date"]["hijri"],
+  vr: "en" | "ar", // ✅ only valid keys
 ): string {
   const day = h.day;
-  const month = h.month.en;
+  const month = h.month[vr];
   const year = h.year;
   return `${day} ${month} ${year}`;
 }

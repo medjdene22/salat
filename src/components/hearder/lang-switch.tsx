@@ -1,42 +1,54 @@
-import { useIsFr } from '@/hooks/use-is-fr'
-import { useNavigate, useLocation } from '@tanstack/react-router'
+import { useIsFr } from "@/hooks/use-is-fr";
+import { cn } from "@/lib/utils";
+import { useNavigate, useLocation } from "@tanstack/react-router";
+import clsx from "clsx";
 // import { startsWith } from 'lodash'
-import { Globe } from 'lucide-react'
+import { Globe } from "lucide-react";
+import { useAside } from "../aside";
 // import { useState } from 'react'
 // import clsx from 'clsx'
-export default function LandSwitch() {
-  const location = useLocation().pathname
+export default function LandSwitch({ reverse = false }: { reverse?: boolean }) {
+  const location = useLocation().pathname;
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const { close } = useAside();
+
   // const [isOpen, setIsOpen] = useState(false)
   const languages = [
-    { code: 'fr', name: 'Français' },
-    { code: 'ar', name: 'العربية' },
-  ]
-  const isFR = useIsFr()
-  const currentLanguage = isFR ? languages[1] : languages[0]
+    { code: "fr", name: "Français" },
+    { code: "ar", name: "العربية" },
+  ];
+  const isFR = useIsFr();
+  const currentLanguage = isFR ? languages[1] : languages[0];
 
   const handleLanguageChange = () => {
-    if (location.startsWith('/fr')) {
-      navigate({ to: '/$lang', params: { lang: 'ar' } })
-    } else if (location.startsWith('/ar')) {
-      navigate({ to: '/$lang', params: { lang: 'fr' } })
-    } else if (!isFR) {
-      navigate({ to: '/news/fr' })
+    if (location.startsWith("/fr")) {
+      navigate({ to: "/" });
     } else {
-      navigate({ to: '/news' })
+      navigate({ to: "/fr" });
     }
+    close();
+    // window.location.reload()
     // setIsOpen(false)
-  }
+  };
 
   return (
-    <div className="relative m-0 p-0 -ml-2">
+    <div
+      className={cn(
+        "relative m-0 p-0 -ml-2",
+        !isFR ? "font-family-be-vietnam-pro" : "font-family-Kufi",
+      )}
+    >
       <button
         onClick={handleLanguageChange}
-        className="flex items-center sm:space-x-2 px-2 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950 rounded-lg transition-colors hover:cursor-pointer"
+        className={clsx(
+          "flex items-center space-x-2 px-2 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950 rounded-lg transition-colors hover:cursor-pointer",
+
+          reverse ? "flex-row-reverse gap-x-2.5" : "flex-row",
+        )}
       >
         <Globe className="w-4 h-4" />
-        <span className="hidden sm:inline text-sm">{currentLanguage.name}</span>
+        <span className=" text font-semibold">{currentLanguage.name}</span>
       </button>
 
       {/*{isOpen && (
@@ -71,5 +83,5 @@ export default function LandSwitch() {
         </>
       )}*/}
     </div>
-  )
+  );
 }

@@ -1,31 +1,31 @@
 // import ButtonPrimary from '@/shared/ButtonPrimary'
-import { Divider } from '@/shared/divider'
+// import { Divider } from '@/shared/divider'
 
 import {
   Disclosure,
   DisclosureButton,
   // DisclosurePanel,
   useClose,
-} from '@headlessui/react'
-import { Link } from '@tanstack/react-router'
+} from "@headlessui/react";
+import { Link } from "@tanstack/react-router";
 // import { ChevronDownIcon } from '@heroicons/react/24/solid'
 // import { Search01Icon } from '@hugeicons/core-free-icons'
 // import { HugeiconsIcon } from '@hugeicons/react'
 // import clsx from 'clsx'
 // import { redirect } from 'next/navigation'
-import React from 'react'
+import React from "react";
 
 interface Props {
-  title?: string
+  title?: string;
   data: {
-    id: number
-    name: string
-    href: string
-  }[]
+    id: number;
+    name: string;
+    href: string;
+  }[];
 }
 
 const SidebarNavigation: React.FC<Props> = ({ data, title }) => {
-  const handleClose = useClose()
+  const handleClose = useClose();
 
   // const _renderMenuChild = (
   //   item: TNavigationItem,
@@ -73,9 +73,9 @@ const SidebarNavigation: React.FC<Props> = ({ data, title }) => {
   //   )
   // }
 
-  const _renderItem = (menu: Props['data'][0], index: number) => {
+  const _renderItem = (menu: Props["data"][0], index: number) => {
     if (menu.id == 0) {
-      return <div key={index} className="py-2"></div>
+      return <div key={index} className="py-2"></div>;
     }
 
     return (
@@ -97,8 +97,8 @@ const SidebarNavigation: React.FC<Props> = ({ data, title }) => {
           </DisclosureButton>
         </Link>
       </Disclosure>
-    )
-  }
+    );
+  };
 
   return (
     <div>
@@ -108,12 +108,10 @@ const SidebarNavigation: React.FC<Props> = ({ data, title }) => {
         {title}
       </span>
 
-      <ul className="flex flex-col gap-y-1 px-2 py-2">
-        {data.map(_renderItem)}
-      </ul>
-      <Divider className="my-4" />
+      <ul className="flex flex-col gap-y-1 px-2 ">{data.map(_renderItem)}</ul>
+      {/*<Divider className="my-4" />*/}
     </div>
-  )
-}
+  );
+};
 
-export default SidebarNavigation
+export default SidebarNavigation;
