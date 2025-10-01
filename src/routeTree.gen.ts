@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PrayerOldRouteImport } from './routes/prayer-old'
+import { Route as FrRouteImport } from './routes/fr'
 import { Route as IndexRouteImport } from './routes/index'
 
 const PrayerOldRoute = PrayerOldRouteImport.update({
   id: '/prayer-old',
   path: '/prayer-old',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrRoute = FrRouteImport.update({
+  id: '/fr',
+  path: '/fr',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -25,27 +31,31 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/fr': typeof FrRoute
   '/prayer-old': typeof PrayerOldRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/fr': typeof FrRoute
   '/prayer-old': typeof PrayerOldRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/fr': typeof FrRoute
   '/prayer-old': typeof PrayerOldRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/prayer-old'
+  fullPaths: '/' | '/fr' | '/prayer-old'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/prayer-old'
-  id: '__root__' | '/' | '/prayer-old'
+  to: '/' | '/fr' | '/prayer-old'
+  id: '__root__' | '/' | '/fr' | '/prayer-old'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FrRoute: typeof FrRoute
   PrayerOldRoute: typeof PrayerOldRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/prayer-old'
       fullPath: '/prayer-old'
       preLoaderRoute: typeof PrayerOldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr': {
+      id: '/fr'
+      path: '/fr'
+      fullPath: '/fr'
+      preLoaderRoute: typeof FrRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FrRoute: FrRoute,
   PrayerOldRoute: PrayerOldRoute,
 }
 export const routeTree = rootRouteImport

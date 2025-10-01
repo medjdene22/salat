@@ -16,12 +16,27 @@ import {
 // import { Search } from "lucide-react";
 import PrayerCard from "@/components/prayer/PrayerCard";
 import WeeklyTable from "@/components/prayer/WeeklyTable";
-import OtherCities from "@/components/prayer/OtherCities";
+import OtherCities, {
+  CITIES,
+  type CityKey,
+} from "@/components/prayer/OtherCities";
 import Cookies from "js-cookie";
 import { useSharedState } from "@/hooks/SharedStateContext";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
+  head: () => {
+    return {
+      meta: [
+        { title: "في بلادي صلاة" },
+        {
+          name: "description",
+          content:
+            "تحقق من أوقات الصلاة الدقيقة لمدينتك يوميًا. تابع مواعيد الفجر والظهر والعصر والمغرب والعشاء بسهولة.",
+        },
+      ],
+    };
+  },
 });
 
 function RouteComponent() {
@@ -48,7 +63,7 @@ function RouteComponent() {
     try {
       const today = new Date();
       const dateStr = toDDMMYYYY(today);
-      const [t1, t2, cal] = await Promise.all([
+      const [t1, t2, cal, cal2] = await Promise.all([
         fetchTimingsByCity(dateStr, city, country, 19),
         fetchTimingsByCity(
           toDDMMYYYY(
@@ -69,17 +84,26 @@ function RouteComponent() {
           country,
           19,
         ),
+        fetchCalendarByCity(
+          today.getMonth() + 2,
+          today.getFullYear(),
+          city,
+          country,
+          19,
+        ),
       ]);
       setTodayData(t1);
       setTomorrowFajr(t2.data.timings.Fajr);
+
+      const combinedCal = [...cal.data, ...cal2.data];
       // Build 7-day window starting today
-      const idxStart = cal.data.findIndex(
+      const idxStart = combinedCal.findIndex(
         (d) => d.date.gregorian.date === dateStr,
       );
       const days: CalendarDay[] =
         idxStart >= 0
-          ? cal.data.slice(idxStart, idxStart + 7)
-          : cal.data.slice(0, 7);
+          ? combinedCal.slice(idxStart, idxStart + 7)
+          : combinedCal.slice(0, 7);
       setWeek(days);
     } catch (e: any) {
       setError(e?.message ?? "Une erreur est survenue");
@@ -96,7 +120,7 @@ function RouteComponent() {
   const timings: Timings | null = todayData?.data.timings ?? null;
 
   const headingCity = useMemo(() => {
-    return city === "Algiers" ? "Alger" : city;
+    return CITIES[city].ar;
   }, [city]);
 
   // Get next prayer and set up countdown timer
@@ -132,6 +156,7 @@ function RouteComponent() {
         {/* Location search */}
         {/*<section className="flex items-center justify-center gap-8">*/}
         <CitySelector
+          vr="ar"
           country={country}
           city={cityserch}
           onChange={(next) => {
@@ -148,26 +173,29 @@ function RouteComponent() {
         {/*</section>*/}
       </div>
 
-      <hr className="h-2 w-full " />
+      <hr className="h-2 w-full " dir="rtl" />
       <div className="container mx-auto max-w-5xl mt-5 bg-[url('/download.png')] bg-contain bg-no-repeat bg-right h-full pb-16">
         {/* Main prayer times */}
         <section className="grid gap-8  ">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2">
+          <div className="flex flex-col md:flex-row-reverse md:items-end md:justify-between gap-2 text-right">
             <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
-              Horaires de prières à {headingCity}
+              {`مواقيت الصلاة في ${headingCity}`}
             </h1>
             {todayData && (
               <p className="text-slate-900 font-medium">
-                {translateDayToFrench(todayData.data.date.gregorian.weekday.en)}{" "}
-                {formatHijri(todayData.data.date.hijri)},{" "}
-                {todayData.data.date.readable}
+                {todayData.data.date.hijri.weekday.ar}{" "}
+                {formatHijri(todayData.data.date.hijri, "ar")}{" "}
+                {/*{todayData.data.date.readable}*/}
               </p>
             )}
           </div>
 
           {loading && (
-            <div className="rounded-xl border bg-white p-6 shadow-sm text-slate-600">
-              Chargement des horaires…
+            <div
+              className="rounded-xl border bg-white p-6 shadow-sm text-slate-600"
+              dir="rtl"
+            >
+              جاري تحميل المواقيت…
             </div>
           )}
           {error && (
@@ -177,37 +205,45 @@ function RouteComponent() {
           )}
 
           {timings && nextPrayer && (
-            <div className="flex flex-col md:flex-row items-center justify-between gap-y-8 gap-x-8">
+            <div
+              className="flex flex-col md:flex-row items-center justify-between gap-y-8 gap-x-8"
+              dir="rtl"
+            >
               <PrayerCard
-                name="Fajr"
+                vr="ar"
+                name="الفجر"
                 time={timings.Fajr.split(" ")[0]}
                 isNext={nextPrayer.name === "Fajr"}
                 countdown={countdown}
               />
 
               <PrayerCard
-                name="Dhuhr"
+                vr="ar"
+                name="الظهر"
                 time={timings.Dhuhr.split(" ")[0]}
                 isNext={nextPrayer.name === "Dhuhr"}
                 countdown={countdown}
               />
 
               <PrayerCard
-                name="Asr"
+                vr="ar"
+                name="العصر"
                 time={timings.Asr.split(" ")[0]}
                 isNext={nextPrayer.name === "Asr"}
                 countdown={countdown}
               />
 
               <PrayerCard
-                name="Maghrib"
+                vr="ar"
+                name="المغرب"
                 time={timings.Maghrib.split(" ")[0]}
                 isNext={nextPrayer.name === "Maghrib"}
                 countdown={countdown}
               />
 
               <PrayerCard
-                name="Isha"
+                vr="ar"
+                name="العشاء"
                 time={timings.Isha.split(" ")[0]}
                 isNext={nextPrayer.name === "Isha"}
                 countdown={countdown}
@@ -219,24 +255,27 @@ function RouteComponent() {
 
       <hr className="h-2 w-full " />
 
-      <div className="container mx-auto max-w-5xl mt-8 pb-16 ">
-        <section className="grid gap-3 ">
-          <h2 className="text-xl font-bold text-slate-900 ">
-            Heures de prières (7 Jour)
-          </h2>
-          <p className="text-base font-medium">
-            Horaires des prières musulmanes Alger juillet 2025, Fajr, Dhuhr,
-            Asr, Maghrib et Isha'a. Quelle est l'heure de priere pour juillet
-            2025 à Alger?
-          </p>
-          <WeeklyTable days={week} />
-        </section>
+      <div className="container mx-auto max-w-5xl mt-8 pb-16 " dir="rtl">
+        {week[0] && (
+          <section className="grid gap-3 ">
+            <h2 className="text-xl font-bold text-slate-900 ">
+              مواقيت الصلاة (7 أيام)
+            </h2>
+            <p className="text-base font-medium">
+              مواقيت الصلاة في {headingCity} {week[0].date.hijri.month.ar}{" "}
+              {week[0].date.hijri.year}، الفجر، الظهر، العصر، المغرب والعشاء. ما
+              هو وقت الصلاة لشهر يوليو 2025 في {headingCity}؟
+            </p>
+            <WeeklyTable days={week} vr="ar" />
+          </section>
+        )}
       </div>
 
-      <div className="container mx-auto max-w-5xl  pb-16 ">
+      <div className="container mx-auto max-w-5xl  pb-16 " dir="rtl">
         <section className="grid gap-3">
           <OtherCities
-            onChange={(next: { city?: string }) => {
+            vr="ar"
+            onChange={(next: { city?: CityKey }) => {
               if (next.city === undefined) return;
               setCity(next.city);
               // setCitySearch(next.city);
@@ -275,3 +314,17 @@ export function translateDayToFrench(day: string): string | null {
 
   return daysMap.get(normalizedDay) ?? null;
 }
+
+const prayerTimesMap = {
+  Fajr: "الفجر",
+  Sunrise: "الشروق",
+  Dhuhr: "الظهر",
+  Asr: "العصر",
+  Sunset: "غروب الشمس",
+  Maghrib: "المغرب",
+  Isha: "العشاء",
+  Imsak: "الإمساك",
+  Midnight: "منتصف الليل",
+  Firstthird: "الثلث الأول",
+  Lastthird: "الثلث الأخير",
+};
