@@ -1,34 +1,39 @@
-import { Search } from 'lucide-react'
+import { Search } from "lucide-react";
+import { Input } from "../ui/input";
 
-export default function Snowfield({ lang }: { lang: 'fr' | 'ar' }) {
+export default function Snowfield({
+  lang,
+  serach,
+}: {
+  lang: "fr" | "ar";
+  serach: (query: string) => void;
+}) {
   const handleSubmit = (e?: React.FormEvent<HTMLFormElement>) => {
-    e?.preventDefault()
+    e?.preventDefault();
     const input = document.getElementById(
-      'snowfield-search',
-    ) as HTMLInputElement
-    const query = input.value.trim()
+      "snowfield-search",
+    ) as HTMLInputElement;
+    const query = input.value.trim();
 
-    if (query) {
-      const targetUrl = `https://ana.fibladi.com/${lang}/search/?q=${encodeURIComponent(
-        query,
-      )}&l=${lang}&type=news`
-
-      window.location.href = targetUrl
-    }
-  }
+    serach(query);
+  };
 
   return (
-    <div className="search mt-1">
-      <form className="relative" onSubmit={handleSubmit}>
-        <input
+    <div className="search py-1 px-2">
+      <form
+        className="relative"
+        onSubmit={handleSubmit}
+        onChange={handleSubmit}
+      >
+        <Input
           id="snowfield-search"
           type="text"
           placeholder={
-            lang === 'ar' ? 'البحث في الأخبار...' : 'Rechercher une news'
+            lang === "ar" ? "البحث في الأخبار..." : "Rechercher une news"
           }
           // value={searchQuery}
           // onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full bg-gray-100  text-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-lg px-4 py-2 pl-10  focus:outline-none focus:ring-0 focus:ring-blue-500 focus:bg-white dark:focus:bg-gray-800 dark:focus:text-white"
+          className="w-full bg-gray-100 border-neutral-800 border focus:border-blue-500  text-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-lg px-4 py-5 pl-10  focus:outline-none focus:ring-0 focus:ring-blue-500 focus:bg-white dark:focus:bg-gray-800 dark:focus:text-white"
         />
         <button
           type="submit"
@@ -46,5 +51,5 @@ export default function Snowfield({ lang }: { lang: 'fr' | 'ar' }) {
         </button>
       </form>
     </div>
-  )
+  );
 }
