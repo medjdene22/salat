@@ -159,18 +159,18 @@ type OtherCitiesProps = {
 
 export default function OtherCities({ onChange, vr = "fr" }: OtherCitiesProps) {
   return (
-    <div className=" bg-white  space-y-4">
-      <h3 className="text-xl font-semibold text-slate-900">
+    <div className="  bg space-y-4">
+      <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
         {vr === "fr"
           ? "Horaires de prières dans une autre ville (Algérie)"
           : "مواقيت الصلاة في مدينة أخرى (الجزائر)"}
       </h3>
-      <p className="text-base font-medium">
+      <p className="text-base font-medium text-slate-900 dark:text-slate-100">
         {vr === "fr"
           ? "Trouvez les horaires de prières, mawkit salat, dans les autres villes (wilayas) en Algérie."
           : "اكتشف مواقيت الصلاة في باقي المدن (الولايات) بالجزائر."}
       </p>
-      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-4">
+      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-4 ">
         {(
           Object.entries(CITIES) as [CityKey, { fr: string; ar: string }][]
         ).map(([key, city]) => (
@@ -178,7 +178,7 @@ export default function OtherCities({ onChange, vr = "fr" }: OtherCitiesProps) {
             key={key}
             onClick={() => onChange({ city: key })}
             className={cn(
-              "  py-2  text-slate-700 font-medium  underline-of fset-4 hover:underline cursor-pointer",
+              "  py-2  text-slate-700 dark:text-slate-200 font-medium  underline-of fset-4 hover:underline cursor-pointer",
               vr === "fr" ? "text-left" : "text-right",
             )}
           >

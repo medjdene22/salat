@@ -2,6 +2,18 @@
 
 @import "tw-animate-css";
 
+@import "@fontsource/be-vietnam-pro/300.css";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+
+@import "@fontsource/noto-kufi-arabic/300.css";
+@import "@fontsource/noto-kufi-arabic/400.css";
+@import "@fontsource/noto-kufi-arabic/500.css";
+@import "@fontsource/noto-kufi-arabic/600.css";
+@import "@fontsource/noto-kufi-arabic/700.css";
+
 @custom-variant dark (&:is(.dark *));
 
 body {
@@ -51,6 +63,10 @@ code {
   --color-neutral-700: rgb(55, 65, 81);
   --color-neutral-800: rgb(31, 41, 55);
   --color-neutral-900: rgb(17, 24, 39);
+
+  --font-family-be-vietnam-pro: "Be Vietnam Pro", sans-serif;
+  /*--font-family-cairo: 'Cairo', sans-serif;*/
+  --font-family-Kufi: "Noto Kufi Arabic", sans-serif;
 }
 :root {
   --background: oklch(1 0 0);

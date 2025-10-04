@@ -17,9 +17,9 @@ export default function WeeklyTable({
           vr === "en" ? "text-left " : "text-right ",
         )}
       >
-        <thead className="text-slate-900 text-base font-bold">
+        <thead className="text-slate-900 dark:text-slate-100 text-base font-bold">
           <tr>
-            <th className="px-4 py-3 text-neutral-400">
+            <th className="px-4 py-3 text-neutral-400 dark:text-neutral-300">
               {vr === "en" ? "DATE" : "التاريخ"}
             </th>
             <th className="px-4 py-3"> {vr === "en" ? "Fajr" : "الفجر"}</th>
@@ -35,7 +35,7 @@ export default function WeeklyTable({
             <tr key={i} className="group cursor-pointer">
               <td
                 className={cn(
-                  "px-4 py-3 text-slate-700 border-t border-b border-neutral-400  bg-white group-hover:bg-slate-100",
+                  "px-4 py-3 text-slate-700 dark:text-slate-400 border-t border-b border-neutral-400 bg-white group-hover:bg-slate-100 dark:border-neutral-500 dark:bg-slate-950 dark:group-hover:bg-slate-900  bg-white group-hover:bg-slate-100",
                   vr === "en"
                     ? " first:border-l last:border-r first:rounded-l-lg"
                     : " first:border-r first:rounded-r-lg",
@@ -48,25 +48,25 @@ export default function WeeklyTable({
                 <p>{d.date.readable}</p>
               </td>
 
-              <td className="px-4 py-3 tabular-nums text-slate-900 border-t border-b border-neutral-400 bg-white group-hover:bg-slate-100">
+              <td className="px-4 py-3 tabular-nums text-slate-900 dark:text-slate-100 border-t border-b border-neutral-400 bg-white group-hover:bg-slate-100 dark:border-neutral-500 dark:bg-slate-950 dark:group-hover:bg-slate-900 ">
                 {d.timings.Fajr.split(" ")[0]}
               </td>
 
-              <td className="px-4 py-3 tabular-nums text-slate-900 border-t border-b border-neutral-400 bg-white group-hover:bg-slate-100">
+              <td className="px-4 py-3 tabular-nums text-slate-900 dark:text-slate-100 border-t border-b border-neutral-400 bg-white group-hover:bg-slate-100 dark:border-neutral-500 dark:bg-slate-950 dark:group-hover:bg-slate-900 ">
                 {d.timings.Dhuhr.split(" ")[0]}
               </td>
 
-              <td className="px-4 py-3 tabular-nums text-slate-900 border-t border-b border-neutral-400 bg-white group-hover:bg-slate-100">
+              <td className="px-4 py-3 tabular-nums text-slate-900 dark:text-slate-100 border-t border-b border-neutral-400 bg-white group-hover:bg-slate-100 dark:border-neutral-500 dark:bg-slate-950 dark:group-hover:bg-slate-900 ">
                 {d.timings.Asr.split(" ")[0]}
               </td>
 
-              <td className="px-4 py-3 tabular-nums text-slate-900 border-t border-b border-neutral-400 bg-white group-hover:bg-slate-100">
+              <td className="px-4 py-3 tabular-nums text-slate-900 dark:text-slate-100 border-t border-b border-neutral-400 bg-white group-hover:bg-slate-100 dark:border-neutral-500 dark:bg-slate-950 dark:group-hover:bg-slate-900 ">
                 {d.timings.Maghrib.split(" ")[0]}
               </td>
 
               <td
                 className={cn(
-                  "px-4 py-3 tabular-nums text-slate-900 border-t border-b border-neutral-400  bg-white group-hover:bg-slate-100",
+                  "px-4 py-3 tabular-nums text-slate-900 dark:text-slate-100 border-t border-b border-neutral-400  bg-white group-hover:bg-slate-100 dark:border-neutral-500 dark:bg-slate-950 dark:group-hover:bg-slate-900 ",
                   vr === "en"
                     ? "last:border-r last:rounded-r-lg"
                     : "last:border-l first:border-r last:rounded-l-lg",

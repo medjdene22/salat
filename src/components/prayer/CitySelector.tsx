@@ -77,7 +77,7 @@ export default function CitySelector({
   // const cities = useMemo(() => COUNTRIES[country] ?? [], [country]);
   const dir = vr === "fr" ? "ltr" : "rtl";
   return (
-    <div className=" bg-white py-4 md:py-6 w-full ">
+    <div className="  py-4 md:py-6 w-full ">
       <div className="flex flex-col sm:flex-row justify-center  gap-4 ">
         <Popover open={isOpen}>
           {/*<h2 className="text-lg font-semibold text-slate-900">Emplacement</h2>*/}
@@ -91,7 +91,7 @@ export default function CitySelector({
             />
 
             <Input
-              className="h-13 px-12  bg-[#eef5fd] focus:bg-blue-100 md:text-lg md:font-medium    border border-blue-100"
+              className="h-13 px-12  bg-[#eef5fd] focus:bg-blue-100 md:text-lg md:font-medium dark:bg-slate-900 dark:border-lime-700   border border-blue-100"
               type="text"
               dir={dir}
               placeholder={vr === "fr" ? "Ville" : "مدينة"}
@@ -112,17 +112,20 @@ export default function CitySelector({
             align="start"
             // dir="rtl"
             // align="start"
-            className=" w-[var(--radix-popover-trigger-width)] z-50  overflow-auto shadow-elegant "
+            className=" w-[var(--radix-popover-trigger-width)] z-50   shadow-elegant "
             // style={{ transform: "none" }}
           >
-            <ScrollArea className=" max-h-64 text-right" dir={dir}>
+            <ScrollArea
+              className=" max-h-64 text-right overflow-auto hidden-scrollbar"
+              dir={dir}
+            >
               {filteredCities.map((cityStruct) => (
                 <button
                   key={cityStruct.key}
                   onClick={() => handleCitySelect(cityStruct.key)}
                   className={cn(
                     "t px-3 py-2 my-1 rounded-md transition-colors cursor-pointer w-full ",
-                    "hover:bg-lime-100 hover:text-neutral-800 flex items-center gap-2",
+                    "hover:bg-lime-100 hover:text-neutral-800 dark:hover:dark:bg-neutral-700 dark:hover:text-neutral-200 flex items-center gap-2",
                     cityStruct.key === city &&
                       "bg-lime-600 text-white hover:bg-lime-500  hover:text-white",
                     vr === "fr" ? "text-left" : "text-right",

@@ -130,7 +130,7 @@ function RouteComponent() {
   }, [timings, tomorrowFajr, todayData]);
 
   return (
-    <main className="min-h-screen bg-background  ">
+    <main className="min-h-screen   font-family-be-vietnam-pro">
       <div className="container mx-auto max-w-5xl mt-5 pb-2">
         {/* Location search */}
         {/*<section className="flex items-center justify-center gap-8">*/}
@@ -156,12 +156,12 @@ function RouteComponent() {
       <div className="container mx-auto max-w-5xl mt-5 bg-[url('/download.png')] bg-contain bg-no-repeat bg-right h-full pb-16">
         {/* Main prayer times */}
         <section className="grid gap-8  ">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2 ">
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 ">
               Horaires de prières à {headingCity}
             </h1>
             {todayData && (
-              <p className="text-slate-900 font-medium">
+              <p className="text-slate-900 font-medium dark:text-slate-100">
                 {translateDayToFrench(todayData.data.date.gregorian.weekday.en)}{" "}
                 {formatHijri(todayData.data.date.hijri, "en")},{" "}
                 {todayData.data.date.readable}
@@ -170,12 +170,12 @@ function RouteComponent() {
           </div>
 
           {loading && (
-            <div className="rounded-xl border bg-white p-6 shadow-sm text-slate-600">
+            <div className="rounded-xl border  p-6 shadow-sm  dark:text-slate-300">
               Chargement des horaires…
             </div>
           )}
           {error && (
-            <div className="rounded-xl border bg-white p-6 shadow-sm text-red-600">
+            <div className="rounded-xl border dark:bg-slate-900 p-6 shadow-sm text-red-600 dark:border-slate-600 ">
               {error}
             </div>
           )}
@@ -231,10 +231,10 @@ function RouteComponent() {
       <div className="container mx-auto max-w-5xl mt-8 pb-16 ">
         {week[0] && (
           <section className="grid gap-3 ">
-            <h2 className="text-xl font-bold text-slate-900 ">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 ">
               Heures de prières (7 Jour)
             </h2>
-            <p className="text-base font-medium">
+            <p className="text-base font-medium text-slate-900 dark:text-slate-100">
               Horaires des prières musulmanes {headingCity}{" "}
               {week[0].date.gregorian.month.en} {week[0].date.gregorian.year},
               Fajr, Dhuhr, Asr, Maghrib et Isha'a. Quelle est l'heure de prières
