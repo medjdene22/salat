@@ -7,7 +7,13 @@ import { Globe } from "lucide-react";
 import { useAside } from "../aside";
 // import { useState } from 'react'
 // import clsx from 'clsx'
-export default function LandSwitch({ reverse = false }: { reverse?: boolean }) {
+export default function LandSwitch({
+  reverse = false,
+  onclick,
+}: {
+  reverse?: boolean;
+  onclick?: () => void;
+}) {
   const location = useLocation().pathname;
 
   const navigate = useNavigate();
@@ -22,6 +28,8 @@ export default function LandSwitch({ reverse = false }: { reverse?: boolean }) {
   const currentLanguage = isFR ? languages[1] : languages[0];
 
   const handleLanguageChange = () => {
+    onclick?.();
+
     if (location.startsWith("/fr")) {
       navigate({ to: "/" });
     } else {

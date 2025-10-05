@@ -4,6 +4,7 @@ import SocialsList1 from "@/shared/SocialsList1";
 import React from "react";
 import { useIsFr } from "@/hooks/use-is-fr";
 import { Link } from "@/shared/link";
+import { cn } from "@/lib/utils";
 
 export interface WidgetFooterMenu {
   id: string;
@@ -184,7 +185,10 @@ const Footer: React.FC = () => {
       {/* footer */}
       <div
         dir={isFr ? "ltr" : "rtl"}
-        className="nc-Footer relative bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 py-16 lg:py-28 dark:border-neutral-700"
+        className={cn(
+          "nc-Footer relative bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 py-16 lg:py-28 dark:border-neutral-700",
+          isFr ? "font-family-be-vietnam-pro" : "font-family-Kufi",
+        )}
       >
         <div className="container grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 md:grid-cols-4 lg:grid-cols-5 lg:gap-x-10">
           <div className="col-span-2 grid grid-cols-4 gap-2 md:-mt-4 md:col-span-4 lg:flex lg:flex-col lg:md:col-span-1">

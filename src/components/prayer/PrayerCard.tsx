@@ -29,9 +29,11 @@ export default function PrayerCard({
     );
   }
   return (
-    <div className="rounded-xl border hover:scale-105 transition-all duration-300   bg-[#eef5fd] hover:bg-blue-100 cursor-pointer p-4 md:p-5 shadow-sm flex flex-col items-center w-1/3 sm:w-1/6">
-      <div className="text-base font-medium text-slate-900">{name}</div>
-      <div className="mt-1 text-xl font-medium tracking-tight text-slate-900 tabular-nums">
+    <div className="rounded-xl border hover:scale-105 transition-all duration-300   bg-[#eef5fd] dark:bg-gray-900 hover:bg-blue-100 dark:hover:bg-slate-900  cursor-pointer p-4 md:p-5 shadow-sm flex flex-col items-center w-1/3 sm:w-1/6">
+      <div className="text-base font-medium text-slate-900 dark:text-slate-100">
+        {name}
+      </div>
+      <div className="mt-1 text-xl font-medium tracking-tight text-slate-900 tabular-nums dark:text-slate-100">
         {time}
       </div>
     </div>

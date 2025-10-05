@@ -151,7 +151,7 @@ function RouteComponent() {
   }, [timings, tomorrowFajr, todayData]);
 
   return (
-    <main className="min-h-screen bg-background  ">
+    <main className="min-h-screen   font-family-Kufi">
       <div className="container mx-auto max-w-5xl mt-5 pb-2">
         {/* Location search */}
         {/*<section className="flex items-center justify-center gap-8">*/}
@@ -178,11 +178,11 @@ function RouteComponent() {
         {/* Main prayer times */}
         <section className="grid gap-8  ">
           <div className="flex flex-col md:flex-row-reverse md:items-end md:justify-between gap-2 text-right">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               {`مواقيت الصلاة في ${headingCity}`}
             </h1>
             {todayData && (
-              <p className="text-slate-900 font-medium">
+              <p className="text-slate-900 dark:text-slate-100 font-medium">
                 {todayData.data.date.hijri.weekday.ar}{" "}
                 {formatHijri(todayData.data.date.hijri, "ar")}{" "}
                 {/*{todayData.data.date.readable}*/}
@@ -192,14 +192,14 @@ function RouteComponent() {
 
           {loading && (
             <div
-              className="rounded-xl border bg-white p-6 shadow-sm text-slate-600"
+              className="rounded-xl border bg-white p-6 shadow-sm text-slate-600  dark:text-slate-300"
               dir="rtl"
             >
               جاري تحميل المواقيت…
             </div>
           )}
           {error && (
-            <div className="rounded-xl border bg-white p-6 shadow-sm text-red-600">
+            <div className="rounded-xl border dark:bg-slate-900 p-6 shadow-sm text-red-600 dark:border-slate-600 ">
               {error}
             </div>
           )}
@@ -258,10 +258,10 @@ function RouteComponent() {
       <div className="container mx-auto max-w-5xl mt-8 pb-16 " dir="rtl">
         {week[0] && (
           <section className="grid gap-3 ">
-            <h2 className="text-xl font-bold text-slate-900 ">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
               مواقيت الصلاة (7 أيام)
             </h2>
-            <p className="text-base font-medium">
+            <p className="text-base font-medium text-slate-900 dark:text-slate-100">
               مواقيت الصلاة في {headingCity} {week[0].date.hijri.month.ar}{" "}
               {week[0].date.hijri.year}، الفجر، الظهر، العصر، المغرب والعشاء. ما
               هو وقت الصلاة لشهر يوليو 2025 في {headingCity}؟

@@ -10,6 +10,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.2.8",
+    "@fontsource/noto-kufi-arabic": "^5.2.9",
     "@headlessui/react": "^2.2.7",
     "@heroicons/react": "^2.2.0",
     "@hugeicons/core-free-icons": "^1.0.16",
