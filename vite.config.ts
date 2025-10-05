@@ -108,10 +108,9 @@ export default defineConfig({
             handler: "CacheFirst",
             options: {
               cacheName: "adan-cache",
-              networkTimeoutSeconds: 10,
               expiration: {
                 maxEntries: 500,
-                maxAgeSeconds: 60 * 60 * 24, // 1 day
+                maxAgeSeconds: 60 * 60 * 30, // 1 day
               },
               cacheableResponse: {
                 statuses: [0, 200, 201, 202, 203, 301, 302, 303, 304],
