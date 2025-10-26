@@ -41,11 +41,33 @@ export default function WeeklyTable({
                     : " first:border-r first:rounded-r-lg",
                 )}
               >
-                <p>
-                  {translateDayToFrench(d.date.gregorian.weekday.en)}{" "}
-                  {formatHijri(d.date.hijri, vr)},
-                </p>
-                <p>{d.date.readable}</p>
+                {vr === "en" ? (
+                  <>
+                    <p>
+                      {translateDayToFrench(d.date.gregorian.weekday.en) +
+                        " " +
+                        formatHijri(d.date.hijri, vr)}
+                      ,
+                    </p>
+                    <p>{d.date.readable}</p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      {d.date.hijri.weekday.ar +
+                        " " +
+                        formatHijri(d.date.hijri, vr)}
+                      ,
+                    </p>
+                    <p>
+                      {new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+                        day: "2-digit",
+                        month: "long", // Arabic month
+                        year: "numeric",
+                      }).format(new Date(d.date.timestamp * 1000))}
+                    </p>
+                  </>
+                )}
               </td>
 
               <td className="px-4 py-3 tabular-nums text-slate-900 dark:text-slate-100 border-t border-b border-neutral-400 bg-white group-hover:bg-slate-100 dark:border-neutral-500 dark:bg-slate-950 dark:group-hover:bg-slate-900 ">

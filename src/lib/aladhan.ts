@@ -13,6 +13,8 @@ export interface TimingsResponse {
   data: {
     timings: Timings;
     date: {
+      timestamp: string;
+
       readable: string;
       timestamp: string;
       gregorian: {
@@ -37,6 +39,7 @@ export interface TimingsResponse {
 export interface CalendarDay {
   date: {
     readable: string;
+    timestamp: string;
     gregorian: {
       date: string; // DD-MM-YYYY
       weekday: { en: string };
