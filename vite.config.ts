@@ -131,6 +131,10 @@ export default defineConfig({
       "@": resolve(__dirname, "./src"),
     },
   },
+  build: {
+    outDir: "../build",
+    emptyOutDir: true,
+  },
   server: {
     host: true, // allows external access
     allowedHosts: ["salat.fibladi.com"], // add your domain here
