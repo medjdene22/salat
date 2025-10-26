@@ -22,6 +22,7 @@ import OtherCities, {
 } from "@/components/prayer/OtherCities";
 import Cookies from "js-cookie";
 import { useSharedState } from "@/hooks/SharedStateContext";
+import PrayerTimesSection from "@/components/PrayerTimesSection";
 
 export const Route = createFileRoute("/fr")({
   component: RouteComponent,
@@ -39,8 +40,6 @@ function RouteComponent() {
   const [week, setWeek] = useState<CalendarDay[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [nextPrayer, setNextPrayer] = useState<NextPrayerInfo | null>(null);
-  const [countdown, setCountdown] = useState<string>("");
 
   const loadData = useCallback(async () => {
     setTodayData(null);
@@ -102,33 +101,6 @@ function RouteComponent() {
     return CITIES[city].fr;
   }, [city]);
 
-  // Get next prayer and set up countdown timer
-  useEffect(() => {
-    if (timings && todayData) {
-      const updateNextPrayer = () => {
-        const nextPrayerInfo = getNextPrayer(timings, tomorrowFajr);
-        setNextPrayer(nextPrayerInfo);
-
-        // Format countdown as HH:MM:SS
-        const totalSeconds = nextPrayerInfo.remainingSeconds;
-        const hours = Math.floor(totalSeconds / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-
-        const formattedCountdown = `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
-        setCountdown(formattedCountdown);
-      };
-
-      // Update immediately
-      updateNextPrayer();
-
-      // Update every second
-      const interval = setInterval(updateNextPrayer, 1000);
-
-      return () => clearInterval(interval);
-    }
-  }, [timings, tomorrowFajr, todayData]);
-
   return (
     <main className="min-h-screen   font-family-be-vietnam-pro">
       <div className="container mx-auto max-w-5xl mt-5 pb-2">
@@ -155,75 +127,15 @@ function RouteComponent() {
       <hr className="h-2 w-full " />
       <div className="container mx-auto max-w-5xl mt-5 bg-[url('/download.png')] bg-contain bg-no-repeat bg-right h-full pb-16">
         {/* Main prayer times */}
-        <section className="grid gap-8  ">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2 ">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 ">
-              Horaires de prières à {headingCity}
-            </h1>
-            {todayData && (
-              <p className="text-slate-900 font-medium dark:text-slate-100">
-                {translateDayToFrench(todayData.data.date.gregorian.weekday.en)}{" "}
-                {formatHijri(todayData.data.date.hijri, "en")},{" "}
-                {todayData.data.date.readable}
-              </p>
-            )}
-          </div>
-
-          {loading && (
-            <div className="rounded-xl border  p-6 shadow-sm  dark:text-slate-300">
-              Chargement des horaires…
-            </div>
-          )}
-          {error && (
-            <div className="rounded-xl border dark:bg-slate-900 p-6 shadow-sm text-red-600 dark:border-slate-600 ">
-              {error}
-            </div>
-          )}
-
-          {timings && nextPrayer && (
-            <div className="flex flex-col md:flex-row items-center justify-between gap-y-8 gap-x-8">
-              <PrayerCard
-                vr="fr"
-                name="Fajr"
-                time={timings.Fajr.split(" ")[0]}
-                isNext={nextPrayer.name === "Fajr"}
-                countdown={countdown}
-              />
-
-              <PrayerCard
-                vr="fr"
-                name="Dhuhr"
-                time={timings.Dhuhr.split(" ")[0]}
-                isNext={nextPrayer.name === "Dhuhr"}
-                countdown={countdown}
-              />
-
-              <PrayerCard
-                vr="fr"
-                name="Asr"
-                time={timings.Asr.split(" ")[0]}
-                isNext={nextPrayer.name === "Asr"}
-                countdown={countdown}
-              />
-
-              <PrayerCard
-                vr="fr"
-                name="Maghrib"
-                time={timings.Maghrib.split(" ")[0]}
-                isNext={nextPrayer.name === "Maghrib"}
-                countdown={countdown}
-              />
-
-              <PrayerCard
-                vr="fr"
-                name="Isha"
-                time={timings.Isha.split(" ")[0]}
-                isNext={nextPrayer.name === "Isha"}
-                countdown={countdown}
-              />
-            </div>
-          )}
-        </section>
+        <PrayerTimesSection
+          vr="fr"
+          headingCity={headingCity}
+          todayData={todayData}
+          timings={timings}
+          tomorrowFajr={tomorrowFajr}
+          loading={loading}
+          error={error}
+        />
       </div>
 
       <hr className="h-2 w-full " />
