@@ -1,9 +1,9 @@
 # ---------- Stage 1: Build ----------
-FROM node:20 AS build
+FROM node:20-alpine AS build
 
 WORKDIR /app
 
-# Copy package files
+# Copy dependency files first (for better caching)
 COPY ./package*.json .
 
 # Install dependencies (include devDependencies for vite/tsc)
@@ -12,7 +12,7 @@ RUN npm install --legacy-peer-deps
 # Copy the rest of the app source
 COPY . .
 
-# Build the app (vite + tsc)
+# Build the app
 RUN npm run build
 
 # ---------- Stage 2: Production ----------
