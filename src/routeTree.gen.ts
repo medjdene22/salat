@@ -10,17 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PrayerOldRouteImport } from './routes/prayer-old'
-import { Route as FrRouteImport } from './routes/fr'
+import { Route as CityRouteImport } from './routes/$city'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FrIndexRouteImport } from './routes/fr/index'
+import { Route as FrCityRouteImport } from './routes/fr/$city'
 
 const PrayerOldRoute = PrayerOldRouteImport.update({
   id: '/prayer-old',
   path: '/prayer-old',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FrRoute = FrRouteImport.update({
-  id: '/fr',
-  path: '/fr',
+const CityRoute = CityRouteImport.update({
+  id: '/$city',
+  path: '/$city',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -28,35 +30,53 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FrIndexRoute = FrIndexRouteImport.update({
+  id: '/fr/',
+  path: '/fr/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrCityRoute = FrCityRouteImport.update({
+  id: '/fr/$city',
+  path: '/fr/$city',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/fr': typeof FrRoute
+  '/$city': typeof CityRoute
   '/prayer-old': typeof PrayerOldRoute
+  '/fr/$city': typeof FrCityRoute
+  '/fr': typeof FrIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/fr': typeof FrRoute
+  '/$city': typeof CityRoute
   '/prayer-old': typeof PrayerOldRoute
+  '/fr/$city': typeof FrCityRoute
+  '/fr': typeof FrIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/fr': typeof FrRoute
+  '/$city': typeof CityRoute
   '/prayer-old': typeof PrayerOldRoute
+  '/fr/$city': typeof FrCityRoute
+  '/fr/': typeof FrIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/fr' | '/prayer-old'
+  fullPaths: '/' | '/$city' | '/prayer-old' | '/fr/$city' | '/fr'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/fr' | '/prayer-old'
-  id: '__root__' | '/' | '/fr' | '/prayer-old'
+  to: '/' | '/$city' | '/prayer-old' | '/fr/$city' | '/fr'
+  id: '__root__' | '/' | '/$city' | '/prayer-old' | '/fr/$city' | '/fr/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  FrRoute: typeof FrRoute
+  CityRoute: typeof CityRoute
   PrayerOldRoute: typeof PrayerOldRoute
+  FrCityRoute: typeof FrCityRoute
+  FrIndexRoute: typeof FrIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,11 +88,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrayerOldRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fr': {
-      id: '/fr'
-      path: '/fr'
-      fullPath: '/fr'
-      preLoaderRoute: typeof FrRouteImport
+    '/$city': {
+      id: '/$city'
+      path: '/$city'
+      fullPath: '/$city'
+      preLoaderRoute: typeof CityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -82,13 +102,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fr/': {
+      id: '/fr/'
+      path: '/fr'
+      fullPath: '/fr'
+      preLoaderRoute: typeof FrIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/$city': {
+      id: '/fr/$city'
+      path: '/fr/$city'
+      fullPath: '/fr/$city'
+      preLoaderRoute: typeof FrCityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  FrRoute: FrRoute,
+  CityRoute: CityRoute,
   PrayerOldRoute: PrayerOldRoute,
+  FrCityRoute: FrCityRoute,
+  FrIndexRoute: FrIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -202,7 +202,7 @@ const Footer: React.FC = () => {
                     <Link
                       key={index}
                       className="text-neutral-600 hover:text-black dark:text-neutral-300 dark:hover:text-white"
-                      to={item.href}
+                      href={item.href}
                     >
                       {item.label}
                     </Link>

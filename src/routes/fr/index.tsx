@@ -1,20 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import CitySelector from "@/components/prayer/CitySelector";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   fetchCalendarByCity,
   fetchTimingsByCity,
-  formatHijri,
   toDDMMYYYY,
-  getNextPrayer,
   type CalendarDay,
   type Timings,
   type TimingsResponse,
-  type NextPrayerInfo,
 } from "@/lib/aladhan";
-// import { Button } from "@/components/ui/button";
-// import { Search } from "lucide-react";
-import PrayerCard from "@/components/prayer/PrayerCard";
 import WeeklyTable from "@/components/prayer/WeeklyTable";
 import OtherCities, {
   CITIES,
@@ -24,8 +18,20 @@ import Cookies from "js-cookie";
 import { useSharedState } from "@/hooks/SharedStateContext";
 import PrayerTimesSection from "@/components/PrayerTimesSection";
 
-export const Route = createFileRoute("/fr")({
+export const Route = createFileRoute("/fr/")({
   component: RouteComponent,
+  head: () => {
+    return {
+      meta: [
+        { title: "fibladi salat" },
+        {
+          name: "description",
+          content:
+            "Consultez les horaires de prière précis pour votre ville chaque jour. Suivez les heures de Fajr, Dhuhr, Asr, Maghrib et Isha facilement.",
+        },
+      ],
+    };
+  },
 });
 
 function RouteComponent() {
@@ -41,6 +47,8 @@ function RouteComponent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const navigate = useNavigate();
+
   const loadData = useCallback(async () => {
     setTodayData(null);
     setWeek([]);
@@ -50,7 +58,7 @@ function RouteComponent() {
     try {
       const today = new Date();
       const dateStr = toDDMMYYYY(today);
-      const [t1, t2, cal] = await Promise.all([
+      const [t1, t2, cal, cal2] = await Promise.all([
         fetchTimingsByCity(dateStr, city, country, 19),
         fetchTimingsByCity(
           toDDMMYYYY(
@@ -71,17 +79,26 @@ function RouteComponent() {
           country,
           19,
         ),
+        fetchCalendarByCity(
+          today.getMonth() + 2,
+          today.getFullYear(),
+          city,
+          country,
+          19,
+        ),
       ]);
       setTodayData(t1);
       setTomorrowFajr(t2.data.timings.Fajr);
+
+      const combinedCal = [...cal.data, ...cal2.data];
       // Build 7-day window starting today
-      const idxStart = cal.data.findIndex(
+      const idxStart = combinedCal.findIndex(
         (d) => d.date.gregorian.date === dateStr,
       );
       const days: CalendarDay[] =
         idxStart >= 0
-          ? cal.data.slice(idxStart, idxStart + 7)
-          : cal.data.slice(0, 7);
+          ? combinedCal.slice(idxStart, idxStart + 7)
+          : combinedCal.slice(0, 7);
       setWeek(days);
     } catch (e: any) {
       setError(e?.message ?? "Une erreur est survenue");
@@ -93,7 +110,8 @@ function RouteComponent() {
   useEffect(() => {
     loadData();
     setCitySearch(city);
-  }, [city]);
+  }, []);
+  // }, [city]);
 
   const timings: Timings | null = todayData?.data.timings ?? null;
 
@@ -111,14 +129,7 @@ function RouteComponent() {
           country={country}
           city={cityserch}
           onChange={(next) => {
-            console.log("handleCitySelect", next.city);
-
-            if (next.country !== undefined) setCountry(next.country);
-            if (next.city !== undefined) setCity(next.city);
-          }}
-          onSubmit={() => {
-            setCity(cityserch);
-            loadData();
+            navigate({ to: "/fr/$city", params: { city: next.city } });
           }}
         />
         {/*</section>*/}
@@ -166,17 +177,9 @@ function RouteComponent() {
               setCity(next.city);
               // setCitySearch(next.city);
 
-              window.scrollTo({ top: 0, behavior: "smooth" });
-              console.log(city);
+              // window.scrollTo({ top: 0, behavior: "smooth" });
+              // console.log(city);
             }}
-
-            // onPick={(next) => {
-            //   if (next.city !== undefined) setCity(next.city);
-            //   // auto fetch
-            //   setTimeout(() => {
-            //     loadData();
-            //   }, 0);
-            // }}
           />
         </section>
       </div>

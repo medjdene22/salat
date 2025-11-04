@@ -35,8 +35,8 @@ export default function CitySelector({
 }: {
   country: string;
   city: CityKey;
-  onChange: (next: { country?: string; city?: CityKey }) => void;
-  onSubmit: () => void;
+  onChange: (next: { country?: string; city: CityKey }) => void;
+  onSubmit?: () => void;
   vr: "fr" | "ar";
 }) {
   const [query, setQuery] = useState("");
@@ -85,8 +85,8 @@ export default function CitySelector({
             <Search
               className={cn(
                 vr === "fr"
-                  ? "absolute left-3 top-1/2 transform -translate-y-1/2  h-5 w-5 text-muted-foreground"
-                  : "absolute right-3 top-1/2 transform -translate-y-1/2  h-5 w-5 text-muted-foreground",
+                  ? "absolute left-3 top-1/2 transform -translate-y-1/2  h-5 w-5 text-muted-foreground  font-family-be-vietnam-pro"
+                  : "absolute right-3 top-1/2 transform -translate-y-1/2  h-5 w-5 text-muted-foreground   font-family-Kufi",
               )}
             />
 
@@ -116,7 +116,7 @@ export default function CitySelector({
             // style={{ transform: "none" }}
           >
             <ScrollArea
-              className=" max-h-64 text-right overflow-auto hidden-scrollbar"
+              className=" max-h-66 text-right overflow-auto hidden-scrollbar"
               dir={dir}
             >
               {filteredCities.map((cityStruct) => (
@@ -128,7 +128,9 @@ export default function CitySelector({
                     "hover:bg-lime-100 hover:text-neutral-800 dark:hover:dark:bg-neutral-700 dark:hover:text-neutral-200 flex items-center gap-2",
                     cityStruct.key === city &&
                       "bg-lime-600 text-white hover:bg-lime-500  hover:text-white",
-                    vr === "fr" ? "text-left" : "text-right",
+                    vr === "fr"
+                      ? "text-left font-family-be-vietnam-pro"
+                      : "text-right   font-family-Kufi",
                   )}
                 >
                   <MapPin className="h-4 w-4 opacity-60" />
@@ -151,7 +153,7 @@ export default function CitySelector({
           {/*<div>
             <Button
               variant="outline"
-              onClick={onSubmit}
+              // onClick={onSubmit}
               className="h-13 text-neutral-800 px-6 cursor-pointer bg-[#eef5fd] hover:bg-blue-100"
             >
               <Search className="size-6  font-bold" strokeWidth="2" />
