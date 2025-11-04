@@ -18,11 +18,7 @@ const Logo: React.FC<Props> = ({
 }) => {
   const pathname = useLocation().pathname;
 
-  const homePath = pathname.startsWith("/news/fr")
-    ? "/news/fr"
-    : pathname.startsWith("/news/")
-      ? "/news"
-      : pathname;
+  const homePath = pathname.startsWith("/fr") ? "/fr" : "/";
 
   return (
     <Link

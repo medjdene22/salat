@@ -64,7 +64,7 @@ export default function WeeklyTable({
                         day: "2-digit",
                         month: "long", // Arabic month
                         year: "numeric",
-                      }).format(new Date(d.date.timestamp * 1000))}
+                      }).format(new Date(Number(d.date.timestamp) * 1000))}
                     </p>
                   </>
                 )}

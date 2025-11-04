@@ -12,6 +12,7 @@ import { useSharedState } from "@/hooks/SharedStateContext";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import Snowfield from "./snowfield";
+import { useNavigate } from "@tanstack/react-router";
 
 const AsideSidebarNavigation = () => {
   const [filteredCities, setFilteredCities] = useState<
@@ -21,6 +22,7 @@ const AsideSidebarNavigation = () => {
     }[]
   >([]);
   const [query, setQuery] = useState("");
+  const navigate = useNavigate();
 
   const isFR = useIsFr();
   const { city: currentCity, setCity } = useSharedState();
@@ -56,6 +58,10 @@ const AsideSidebarNavigation = () => {
                 onClick={() => {
                   Cookies.set("city", cityStruct.key);
                   setCity(cityStruct.key);
+                  navigate({
+                    to: isFR ? "/fr/$city" : "/$city",
+                    params: { city: cityStruct.key },
+                  });
                 }}
                 key={cityStruct.key}
                 as="li"

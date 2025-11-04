@@ -1,20 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import CitySelector from "@/components/prayer/CitySelector";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   fetchCalendarByCity,
   fetchTimingsByCity,
-  formatHijri,
   toDDMMYYYY,
-  getNextPrayer,
   type CalendarDay,
   type Timings,
   type TimingsResponse,
-  type NextPrayerInfo,
 } from "@/lib/aladhan";
-// import { Button } from "@/components/ui/button";
-// import { Search } from "lucide-react";
-import PrayerCard from "@/components/prayer/PrayerCard";
 import WeeklyTable from "@/components/prayer/WeeklyTable";
 import OtherCities, {
   CITIES,
@@ -52,6 +46,8 @@ function RouteComponent() {
   const [week, setWeek] = useState<CalendarDay[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const navigate = useNavigate();
 
   const loadData = useCallback(async () => {
     setTodayData(null);
@@ -114,15 +110,14 @@ function RouteComponent() {
   useEffect(() => {
     loadData();
     setCitySearch(city);
-  }, [city]);
+  }, []);
+  //  }, [city]);
 
   const timings: Timings | null = todayData?.data.timings ?? null;
 
   const headingCity = useMemo(() => {
     return CITIES[city].ar;
   }, [city]);
-
-  // Get next prayer and set up countdown timer
 
   return (
     <main className="min-h-screen   font-family-Kufi">
@@ -134,14 +129,7 @@ function RouteComponent() {
           country={country}
           city={cityserch}
           onChange={(next) => {
-            console.log("handleCitySelect", next.city);
-
-            if (next.country !== undefined) setCountry(next.country);
-            if (next.city !== undefined) setCity(next.city);
-          }}
-          onSubmit={() => {
-            setCity(cityserch);
-            loadData();
+            navigate({ to: "/$city", params: { city: next.city } });
           }}
         />
         {/*</section>*/}
@@ -187,18 +175,11 @@ function RouteComponent() {
               if (next.city === undefined) return;
               setCity(next.city);
               // setCitySearch(next.city);
+              // window.scrollTo({ top: 0, behavior: "smooth" });
 
-              window.scrollTo({ top: 0, behavior: "smooth" });
-              console.log(city);
+              // navigate({ to: "/$city", params: { city: next.city } });
+              // window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-
-            // onPick={(next) => {
-            //   if (next.city !== undefined) setCity(next.city);
-            //   // auto fetch
-            //   setTimeout(() => {
-            //     loadData();
-            //   }, 0);
-            // }}
           />
         </section>
       </div>
@@ -222,17 +203,3 @@ export function translateDayToFrench(day: string): string | null {
 
   return daysMap.get(normalizedDay) ?? null;
 }
-
-const prayerTimesMap = {
-  Fajr: "الفجر",
-  Sunrise: "الشروق",
-  Dhuhr: "الظهر",
-  Asr: "العصر",
-  Sunset: "غروب الشمس",
-  Maghrib: "المغرب",
-  Isha: "العشاء",
-  Imsak: "الإمساك",
-  Midnight: "منتصف الليل",
-  Firstthird: "الثلث الأول",
-  Lastthird: "الثلث الأخير",
-};

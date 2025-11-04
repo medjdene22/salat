@@ -1,6 +1,7 @@
 import { createContext, useState, useContext, ReactNode } from "react";
 import Cookies from "js-cookie";
 import type { CityKey } from "@/components/prayer/OtherCities";
+import { CityKeys } from "@/components/prayer/OtherCities";
 
 interface SharedStateContextType {
   city: CityKey;
@@ -12,7 +13,11 @@ const SharedStateContext = createContext<SharedStateContextType | undefined>(
 );
 
 export const SharedStateProvider = ({ children }: { children: ReactNode }) => {
-  const [city, setCity] = useState(Cookies.get("city") ?? "Alger");
+  // const [city, setCity] = useState(Cookies.get("city") ?? "Alger");
+  const cookeCity = Cookies.get("city");
+  const [city, setCity] = useState(
+    CityKeys.indexOf(cookeCity) !== -1 ? cookeCity : "alger",
+  );
 
   return (
     <SharedStateContext.Provider value={{ city, setCity }}>

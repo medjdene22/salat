@@ -41,4 +41,16 @@ export const Route = createRootRoute({
       </div>
     );
   },
+  head: () => {
+    return {
+      meta: [
+        { title: "في بلادي صلاة" },
+        {
+          name: "description",
+          content:
+            "تحقق من أوقات الصلاة الدقيقة لمدينتك يوميًا. تابع مواعيد الفجر والظهر والعصر والمغرب والعشاء بسهولة.",
+        },
+      ],
+    };
+  },
 });
