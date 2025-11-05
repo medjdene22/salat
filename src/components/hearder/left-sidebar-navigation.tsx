@@ -10,7 +10,7 @@ const LeftSidebarNavigation = () => {
   const navigationMenu = [
     {
       id: 1,
-      name: "Fibiladi",
+      name: "Fibladi",
       href: "https://ana.fibladi.com/fr",
     },
     {

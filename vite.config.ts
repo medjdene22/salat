@@ -22,8 +22,8 @@ export default defineConfig({
         "robots.txt",
       ],
       manifest: {
-        short_name: "Fibladi",
-        name: "fibladi salat",
+        short_name: "Fibladi salat",
+        name: "Fibladi salat",
         description:
           "Consultez les horaires de prière précis pour votre ville chaque jour. Suivez les heures de Fajr, Dhuhr, Asr, Maghrib et Isha facilement",
 
@@ -117,6 +117,22 @@ export default defineConfig({
               },
             },
           },
+          {
+            // Matches https://*.fibladi.com/*
+            urlPattern: /^https:\/\/([a-z0-9-]+\.)?fibladi\.com\//,
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "fibladi-cache",
+              networkTimeoutSeconds: 10,
+              expiration: {
+                maxEntries: 350,
+                maxAgeSeconds: 60 * 60 * 24 * 30, // 1 week
+              },
+              cacheableResponse: {
+                statuses: [0, 200, 201, 202, 203],
+              },
+            },
+          },
         ],
       },
     }),
@@ -132,8 +148,8 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: "../build",
-    emptyOutDir: true,
+    // outDir: "../build",
+    // emptyOutDir: true,
   },
   server: {
     host: true, // allows external access
