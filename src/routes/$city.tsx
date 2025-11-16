@@ -25,14 +25,24 @@ export const Route = createFileRoute("/$city")({
   head: ({ params: { city } }) => {
     const cityName =
       CITIES[CityKeys.indexOf(city) !== -1 ? (city as CityKey) : "alger"].ar;
+    const today = new Date();
+    const hijriDate = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-nu-latn", {
+      month: "long",
+      year: "numeric",
+    })
+      .format(today)
+      .replace("هـ", "")
+      .trim();
+    console.log(hijriDate);
+
     return {
       meta: [
         {
-          title: "في بلادي صلاة - " + cityName,
+          title: `مواقيت الصلاة في ${cityName}`,
         },
         {
           name: "description",
-          content: `تحقق من أوقات الصلاة الدقيقة لمدينة ${cityName} يوميًا. تابع مواعيد الفجر والظهر والعصر والمغرب والعشاء بسهولة.`,
+          content: `مواقيت الصلاة في ${cityName} ${hijriDate}، الفجر، الظهر، العصر، المغرب والعشاء. ما هو وقت الصلاة لشهر  ${hijriDate} في ${cityName}`,
         },
       ],
     };
@@ -175,7 +185,8 @@ function RouteComponent() {
             <p className="text-base font-medium text-slate-900 dark:text-slate-100">
               مواقيت الصلاة في {headingCity} {week[0].date.hijri.month.ar}{" "}
               {week[0].date.hijri.year}، الفجر، الظهر، العصر، المغرب والعشاء. ما
-              هو وقت الصلاة لشهر يوليو 2025 في {headingCity}؟
+              هو وقت الصلاة لشهر {week[0].date.hijri.month.ar}{" "}
+              {week[0].date.hijri.year} في {headingCity}
             </p>
             <WeeklyTable days={week} vr="ar" />
           </section>

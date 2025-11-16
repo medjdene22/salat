@@ -161,7 +161,8 @@ function RouteComponent() {
               Horaires des prières musulmanes {headingCity}{" "}
               {week[0].date.gregorian.month.en} {week[0].date.gregorian.year},
               Fajr, Dhuhr, Asr, Maghrib et Isha'a. Quelle est l'heure de prières
-              pour juillet 2025 à {headingCity}
+              pour {week[0].date.gregorian.month.en}{" "}
+              {week[0].date.gregorian.year} à {headingCity}
             </p>
             <WeeklyTable days={week} vr="en" />
           </section>

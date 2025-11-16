@@ -25,14 +25,17 @@ export const Route = createFileRoute("/fr/$city")({
   head: ({ params: { city } }) => {
     const cityName =
       CITIES[CityKeys.indexOf(city) !== -1 ? (city as CityKey) : "alger"].fr;
+    const today = new Date();
+    const monthName = today.toLocaleString("fr-FR", { month: "long" });
+    const year = today.getFullYear();
     return {
       meta: [
         {
-          title: "fibladi salat - " + cityName,
+          title: "Horaires de prières à " + cityName,
         },
         {
           name: "description",
-          content: `Consultez les horaires de prière précis pour ${cityName} ville chaque jour. Suivez les heures de Fajr, Dhuhr, Asr, Maghrib et Isha facilement.`,
+          content: `Horaires des prières musulmanes ${cityName} ${monthName} ${year},Fajr, Dhuhr, Asr, Maghrib et Isha'a. Quelle est l'heure de prières pour ${cityName} ${monthName} à ${cityName}`,
         },
       ],
     };
@@ -177,7 +180,8 @@ function RouteComponent() {
               Horaires des prières musulmanes {headingCity}{" "}
               {week[0].date.gregorian.month.en} {week[0].date.gregorian.year},
               Fajr, Dhuhr, Asr, Maghrib et Isha'a. Quelle est l'heure de prières
-              pour juillet 2025 à {headingCity}
+              pour {week[0].date.gregorian.month.en}{" "}
+              {week[0].date.gregorian.year} à {headingCity}
             </p>
             <WeeklyTable days={week} vr="en" />
           </section>

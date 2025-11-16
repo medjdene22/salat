@@ -160,7 +160,8 @@ function RouteComponent() {
             <p className="text-base font-medium text-slate-900 dark:text-slate-100">
               مواقيت الصلاة في {headingCity} {week[0].date.hijri.month.ar}{" "}
               {week[0].date.hijri.year}، الفجر، الظهر، العصر، المغرب والعشاء. ما
-              هو وقت الصلاة لشهر يوليو 2025 في {headingCity}؟
+              هو وقت الصلاة لشهر {week[0].date.hijri.month.ar}{" "}
+              {week[0].date.hijri.year} في {headingCity}
             </p>
             <WeeklyTable days={week} vr="ar" />
           </section>
