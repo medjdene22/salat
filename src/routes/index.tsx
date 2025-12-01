@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   fetchCalendarByCity,
   fetchTimingsByCity,
+  getToday,
+  getWeek,
   toDDMMYYYY,
   type CalendarDay,
   type Timings,
@@ -56,52 +58,15 @@ function RouteComponent() {
     setError(null);
     Cookies.set("city", city);
     try {
-      const today = new Date();
-      const dateStr = toDDMMYYYY(today);
-      const [t1, t2, cal, cal2] = await Promise.all([
-        fetchTimingsByCity(dateStr, city, country, 19),
-        fetchTimingsByCity(
-          toDDMMYYYY(
-            new Date(
-              today.getFullYear(),
-              today.getMonth(),
-              today.getDate() + 1,
-            ),
-          ),
-          city,
-          country,
-          19,
-        ),
-        fetchCalendarByCity(
-          today.getMonth() + 1,
-          today.getFullYear(),
-          city,
-          country,
-          19,
-        ),
-        fetchCalendarByCity(
-          today.getMonth() + 2,
-          today.getFullYear(),
-          city,
-          country,
-          19,
-        ),
-      ]);
+      const [t1, t2] = await getToday({ city, country });
       setTodayData(t1);
       setTomorrowFajr(t2.data.timings.Fajr);
+      setLoading(false);
 
-      const combinedCal = [...cal.data, ...cal2.data];
-      // Build 7-day window starting today
-      const idxStart = combinedCal.findIndex(
-        (d) => d.date.gregorian.date === dateStr,
-      );
-      const days: CalendarDay[] =
-        idxStart >= 0
-          ? combinedCal.slice(idxStart, idxStart + 7)
-          : combinedCal.slice(0, 7);
+      const { days } = await getWeek({ city, country });
       setWeek(days);
     } catch (e: any) {
-      setError(e?.message ?? "Une erreur est survenue");
+      setError(e?.message ?? "لقد حدث خطأ");
     } finally {
       setLoading(false);
     }

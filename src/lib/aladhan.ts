@@ -199,3 +199,66 @@ export function getNextPrayer(
     remainingSeconds,
   };
 }
+
+export async function getToday({
+  city,
+  country,
+}: {
+  city: string;
+  country: string;
+}) {
+  const today = new Date();
+  const dateStr = toDDMMYYYY(today);
+  const [t1, t2] = await Promise.all([
+    fetchTimingsByCity(dateStr, city, country, 19),
+    fetchTimingsByCity(
+      toDDMMYYYY(
+        new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1),
+      ),
+      city,
+      country,
+      19,
+    ),
+  ]);
+  return [t1, t2];
+}
+
+export async function getWeek({
+  city,
+  country,
+}: {
+  city: string;
+  country: string;
+}) {
+  const today = new Date();
+  const dateStr = toDDMMYYYY(today);
+
+  const currentMonth = today.getMonth() + 1;
+  const currentYear = today.getFullYear();
+
+  const daysInCurrentMonth = new Date(currentYear, currentMonth, 0).getDate();
+  const todayDateNum = today.getDate();
+  const remainingDays = daysInCurrentMonth - todayDateNum; // include today
+
+  const fetches = [
+    fetchCalendarByCity(currentMonth, currentYear, city, country, 19),
+  ];
+  if (remainingDays < 8) {
+    const nextMonth = currentMonth === 12 ? 1 : currentMonth + 1;
+    const nextYear = currentMonth === 12 ? currentYear + 1 : currentYear;
+    fetches.push(fetchCalendarByCity(nextMonth, nextYear, city, country, 19));
+  }
+
+  const results = await Promise.all(fetches);
+  const combinedCal = results.flatMap((r) => r.data);
+
+  // Build 7-day window starting today
+  const idxStart = combinedCal.findIndex(
+    (d) => d.date.gregorian.date === dateStr,
+  );
+  const days: CalendarDay[] =
+    idxStart >= 0
+      ? combinedCal.slice(idxStart, idxStart + 7)
+      : combinedCal.slice(0, 7);
+  return { days };
+}
