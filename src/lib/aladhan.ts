@@ -63,7 +63,8 @@ export interface CalendarResponse {
   data: CalendarDay[];
 }
 
-const BASE = "https://api.aladhan.com/v1";
+// const BASE = "https://betaapiana.fibladi.com/api/proxy/" + "https://api.aladhan.com/v1";
+const BASE = import.meta.env.VITE_BACKEND;
 
 export async function fetchTimingsByCity(
   date: string,
@@ -244,6 +245,7 @@ export async function getWeek({
     fetchCalendarByCity(currentMonth, currentYear, city, country, 19),
   ];
   if (remainingDays < 8) {
+    //     const nextMonth = currentMonth +1 % 12;
     const nextMonth = currentMonth === 12 ? 1 : currentMonth + 1;
     const nextYear = currentMonth === 12 ? currentYear + 1 : currentYear;
     fetches.push(fetchCalendarByCity(nextMonth, nextYear, city, country, 19));

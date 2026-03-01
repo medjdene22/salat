@@ -101,10 +101,24 @@ export default defineConfig({
               },
             },
           },
-
           {
             // Matches https://*.fibladi.com/*
             urlPattern: /^https:\/\/([a-z0-9-]+\.)?aladhan\.com\//,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "adan-cache",
+              expiration: {
+                maxEntries: 500,
+                maxAgeSeconds: 60 * 60 * 30, // 1 day
+              },
+              cacheableResponse: {
+                statuses: [0, 200, 201, 202, 203, 301, 302, 303, 304],
+              },
+            },
+          },
+          {
+            // Matches https://*.fibladi.com/*
+            urlPattern: /^https:\/\/betaapiana\.fibladi\.com\//,
             handler: "CacheFirst",
             options: {
               cacheName: "adan-cache",
