@@ -162,8 +162,8 @@ export default defineConfig({
     },
   },
   build: {
-    // outDir: "../build",
-    // emptyOutDir: true,
+    outDir: "../build",
+    emptyOutDir: true,
   },
   server: {
     host: true, // allows external access
